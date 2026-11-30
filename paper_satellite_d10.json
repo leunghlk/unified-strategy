@@ -413,18 +413,21 @@
    "contracts": 1,
    "margin": 3507.5,
    "iv": 1.3840000000000001,
-   "status": "open",
+   "status": "closed",
    "shadow": true,
-   "mark": 2.525,
+   "mark": 2.45,
    "mark_src": "Futu",
    "track": "std",
    "dte_td": 8,
    "pool": "117",
    "config": "satellite 10td+PT50+δ0.30 池=117+C96",
    "rv21_pctl": 91.0,
-   "spot_last": 417.8699951171875,
-   "close_worst": 3.05,
-   "unrealized": 238.8
+   "spot_last": 418.4949951171875,
+   "close_worst": 3.15,
+   "unrealized": 246.3,
+   "exit_date": "2026-12-01",
+   "exit_reason": "PT50（mark 2.450 ≤ 50%×credit 4.92）",
+   "realized": 246.3
   },
   {
    "date": "2026-11-28",
@@ -440,16 +443,38 @@
    "iv": 0.899,
    "status": "open",
    "shadow": true,
-   "mark": 1.755,
+   "mark": 1.875,
    "mark_src": "Futu",
    "track": "std",
    "dte_td": 8,
    "pool": "117",
    "config": "satellite 10td+PT50+δ0.30 池=117+C96",
    "rv21_pctl": 92.5,
-   "spot_last": 177.4550018310547,
-   "close_worst": 1.92,
-   "unrealized": 64.3
+   "spot_last": 177.10009765625,
+   "close_worst": 2.03,
+   "unrealized": 52.3
+  },
+  {
+   "date": "2026-12-01",
+   "sym": "ENTG",
+   "spot": 145.33,
+   "short_k": 130.0,
+   "long_k": 115.0,
+   "expiry": "2026-12-18",
+   "credit": 3.625,
+   "credit_worst": 1.85,
+   "contracts": 2,
+   "margin": 1137.5,
+   "iv": 1.2209999999999999,
+   "status": "open",
+   "shadow": true,
+   "mark": 3.625,
+   "mark_src": "Futu",
+   "track": "std",
+   "dte_td": 13,
+   "pool": "117",
+   "config": "satellite 10td+PT50+δ0.30 池=117+C96",
+   "rv21_pctl": 94.6
   }
  ],
  "closed": [
@@ -852,15 +877,37 @@
    "exit_date": "2026-12-01",
    "exit_reason": "dte≤3 硬平倉（mark 16.625）",
    "realized": -358.7
+  },
+  {
+   "date": "2026-11-28",
+   "sym": "APP",
+   "spot": 399.7,
+   "short_k": 360.0,
+   "long_k": 320.0,
+   "expiry": "2026-12-11",
+   "credit": 4.925,
+   "credit_worst": 4.15,
+   "contracts": 1,
+   "margin": 3507.5,
+   "iv": 1.3840000000000001,
+   "status": "closed",
+   "shadow": true,
+   "mark": 2.45,
+   "mark_src": "Futu",
+   "track": "std",
+   "dte_td": 8,
+   "pool": "117",
+   "config": "satellite 10td+PT50+δ0.30 池=117+C96",
+   "rv21_pctl": 91.0,
+   "spot_last": 418.4949951171875,
+   "close_worst": 3.15,
+   "unrealized": 246.3,
+   "exit_date": "2026-12-01",
+   "exit_reason": "PT50（mark 2.450 ≤ 50%×credit 4.92）",
+   "realized": 246.3
   }
  ],
  "log": [
-  {
-   "date": "2026-11-11",
-   "acts": [
-    "PT50 平 CRWD 4.53→2.11（Futu mark）realized +240"
-   ]
-  },
   {
    "date": "2026-11-12",
    "acts": [
@@ -1069,33 +1116,42 @@
     "↻ 贏腿即日回收：今日折 1 張，freed margin 補開（day std 0/7、w6 0/3）",
     "跳過合計 71（hiIV閘 42〔例：MPWR worst8.00<11.00、MPWR w6(無真 width 格)、UI(無真鏈)〕／未過最低線(worst) 3／width<15 0／無真鏈 26）——寧願不做"
    ]
+  },
+  {
+   "date": "2026-12-01",
+   "acts": [
+    "PT50 平 APP 4.92→2.45（Futu mark）realized +246",
+    "↻ 贏腿即日回收：今日折 1 張，freed margin 補開（day std 0/7、w6 0/3）",
+    "🧪 簿級 test-only 開倉（117·真鏈·worst 1.85） ENTG 130.0/115.0 2026-12-18 mid 3.62×2張（dte 13）",
+    "跳過合計 74（hiIV閘 42〔例：MPWR worst10.30<12.00、MPWR w6(無真 width 格)、UI(無真鏈)〕／未過最低線(worst) 15／width<15 2／無真鏈 15）——寧願不做"
+   ]
   }
  ],
  "config": "satellite 10td+PT50+δ0.30（2026-11-10 三路研究拍板）",
  "summary": {
-  "as_of": "2026-12-01 00:18",
+  "as_of": "2026-12-01 00:23",
   "open_n": 2,
-  "realized": 12.0,
-  "unrealized": 303.1,
-  "total": 315.1,
-  "nav_paper": 49460.1,
+  "realized": 258.3,
+  "unrealized": 52.3,
+  "total": 310.6,
+  "nav_paper": 49455.6,
   "shadow_n": 2,
-  "margin_used": 4816.5,
-  "closed_n": 15,
+  "margin_used": 2446.5,
+  "closed_n": 16,
   "std_open_n": 2,
   "w6_open_n": 0,
   "w6_realized": 0,
   "w6_unrealized": 0,
   "day": {
    "date": "2026-12-01",
-   "std": 0,
+   "std": 1,
    "w6": 0
   }
  },
- "fp": "[12.55, 7.8, 2.11, 1.315, 2.04, 19.38, 1.85, 3.205, 3.135, 11.3, 2.145, 16.625, 3.07, 1.09, 1.22, 2.525, 1.755, 303.1, 12.0, 2, 15]",
+ "fp": "[12.55, 7.8, 2.11, 1.315, 2.04, 19.38, 1.85, 3.205, 3.135, 11.3, 2.145, 16.625, 3.07, 1.09, 1.22, 2.45, 1.875, 3.625, 52.3, 258.3, 2, 16]",
  "day": {
   "date": "2026-12-01",
-  "std": 0,
+  "std": 1,
   "w6": 0
  }
 }
