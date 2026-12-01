@@ -443,16 +443,16 @@
    "iv": 0.899,
    "status": "open",
    "shadow": true,
-   "mark": 3.265,
-   "mark_src": "Futu",
+   "mark": 4.745,
+   "mark_src": "BS",
    "track": "std",
    "dte_td": 8,
    "pool": "117",
    "config": "satellite 10td+PT50+δ0.30 池=117+C96",
    "rv21_pctl": 92.5,
-   "spot_last": 170.72999572753906,
+   "spot_last": 169.89500427246094,
    "close_worst": 4.11,
-   "unrealized": -86.7
+   "unrealized": -234.69
   },
   {
    "date": "2026-12-01",
@@ -466,18 +466,43 @@
    "contracts": 2,
    "margin": 1137.5,
    "iv": 1.2209999999999999,
-   "status": "open",
+   "status": "closed",
    "shadow": true,
-   "mark": 2.675,
+   "mark": 1.575,
    "mark_src": "Futu",
    "track": "std",
    "dte_td": 13,
    "pool": "117",
    "config": "satellite 10td+PT50+δ0.30 池=117+C96",
    "rv21_pctl": 94.6,
-   "spot_last": 146.3300018310547,
-   "close_worst": 4.7,
-   "unrealized": 187.6
+   "spot_last": 149.4149932861328,
+   "close_worst": 3.95,
+   "unrealized": 407.6,
+   "exit_date": "2026-12-01",
+   "exit_reason": "PT50（mark 1.575 ≤ 50%×credit 3.62）",
+   "realized": 407.6
+  },
+  {
+   "date": "2026-12-01",
+   "sym": "APP",
+   "spot": 408.9,
+   "short_k": 365.0,
+   "long_k": 330.0,
+   "expiry": "2026-12-18",
+   "credit": 5.05,
+   "credit_worst": 3.95,
+   "contracts": 1,
+   "margin": 2995.0,
+   "iv": 1.374,
+   "status": "open",
+   "shadow": true,
+   "mark": 5.05,
+   "mark_src": "Futu",
+   "track": "std",
+   "dte_td": 13,
+   "pool": "117",
+   "config": "satellite 10td+PT50+δ0.30 池=117+C96",
+   "rv21_pctl": 90.0
   }
  ],
  "closed": [
@@ -908,16 +933,37 @@
    "exit_date": "2026-12-01",
    "exit_reason": "PT50（mark 2.450 ≤ 50%×credit 4.92）",
    "realized": 246.3
+  },
+  {
+   "date": "2026-12-01",
+   "sym": "ENTG",
+   "spot": 145.33,
+   "short_k": 130.0,
+   "long_k": 115.0,
+   "expiry": "2026-12-18",
+   "credit": 3.625,
+   "credit_worst": 1.85,
+   "contracts": 2,
+   "margin": 1137.5,
+   "iv": 1.2209999999999999,
+   "status": "closed",
+   "shadow": true,
+   "mark": 1.575,
+   "mark_src": "Futu",
+   "track": "std",
+   "dte_td": 13,
+   "pool": "117",
+   "config": "satellite 10td+PT50+δ0.30 池=117+C96",
+   "rv21_pctl": 94.6,
+   "spot_last": 149.4149932861328,
+   "close_worst": 3.95,
+   "unrealized": 407.6,
+   "exit_date": "2026-12-01",
+   "exit_reason": "PT50（mark 1.575 ≤ 50%×credit 3.62）",
+   "realized": 407.6
   }
  ],
  "log": [
-  {
-   "date": "2026-11-12",
-   "acts": [
-    "🧪 簿級 test-only 開倉（C96+117·真鏈·worst 6.50） AMD 500.0/450.0 2026-11-27 mid 6.92×1張（dte 11）",
-    "跳過合計 47（hiIV閘 35〔例：UI(無真鏈)、UI w6(無真 width 格)、LLY hiIV 75<90〕／未過最低線(worst) 9／width<15 1／無真鏈 2）——寧願不做"
-   ]
-  },
   {
    "date": "2026-11-12",
    "acts": [
@@ -1128,33 +1174,42 @@
    "acts": [
     "跳過合計 73（hiIV閘 43〔例：MPWR worst9.60<12.00、MPWR w6(無真 width 格)、UI(無真鏈)〕／未過最低線(worst) 3／width<15 0／無真鏈 27）——寧願不做"
    ]
+  },
+  {
+   "date": "2026-12-01",
+   "acts": [
+    "PT50 平 ENTG 3.62→1.57（Futu mark）realized +408",
+    "↻ 贏腿即日回收：今日折 1 張，freed margin 補開（day std 1/7、w6 0/3）",
+    "🧪 簿級 test-only 開倉（117·真鏈·worst 3.95） APP 365.0/330.0 2026-12-18 mid 5.05×1張（dte 13）",
+    "跳過合計 73（hiIV閘 43〔例：MPWR worst7.50<12.00、MPWR w6(無真 width 格)、UI(無真鏈)〕／未過最低線(worst) 4／width<15 0／無真鏈 26）——寧願不做"
+   ]
   }
  ],
  "config": "satellite 10td+PT50+δ0.30（2026-11-10 三路研究拍板）",
  "summary": {
-  "as_of": "2026-12-01 21:50",
+  "as_of": "2026-12-01 22:34",
   "open_n": 2,
-  "realized": 258.3,
-  "unrealized": 100.9,
-  "total": 359.2,
-  "nav_paper": 49504.2,
+  "realized": 665.9,
+  "unrealized": -234.69,
+  "total": 431.21,
+  "nav_paper": 49576.21,
   "shadow_n": 2,
-  "margin_used": 2446.5,
-  "closed_n": 16,
+  "margin_used": 4304.0,
+  "closed_n": 17,
   "std_open_n": 2,
   "w6_open_n": 0,
   "w6_realized": 0,
   "w6_unrealized": 0,
   "day": {
    "date": "2026-12-01",
-   "std": 1,
+   "std": 2,
    "w6": 0
   }
  },
- "fp": "[12.55, 7.8, 2.11, 1.315, 2.04, 19.38, 1.85, 3.205, 3.135, 11.3, 2.145, 16.625, 3.07, 1.09, 1.22, 2.45, 3.265, 2.675, 100.9, 258.3, 2, 16]",
+ "fp": "[12.55, 7.8, 2.11, 1.315, 2.04, 19.38, 1.85, 3.205, 3.135, 11.3, 2.145, 16.625, 3.07, 1.09, 1.22, 2.45, 4.745, 1.575, 5.05, -234.69, 665.9, 2, 17]",
  "day": {
   "date": "2026-12-01",
-  "std": 1,
+  "std": 2,
   "w6": 0
  }
 }
