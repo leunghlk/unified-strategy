@@ -39,12 +39,12 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 62.249637603759766,
+   "spot_last": 61.689998626708984,
    "mark_ks": 70.0,
    "mark_kl": 60.0,
-   "mark": 6.025,
+   "mark": 6.4,
    "mark_src": "Futu",
-   "unrealized": -1668.5
+   "unrealized": -1856.0
   },
   {
    "date": "2026-11-11",
@@ -130,7 +130,7 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 428.9599914550781,
+   "spot_last": 428.7799987792969,
    "mark": 5.95,
    "mark_src": "Futu",
    "unrealized": 408.8
@@ -149,10 +149,10 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 159.17999267578125,
-   "mark": 4.1,
+   "spot_last": 158.30999755859375,
+   "mark": 4.25,
    "mark_src": "Futu",
-   "unrealized": 17.6
+   "unrealized": -12.4
   },
   {
    "date": "2026-11-18",
@@ -168,10 +168,10 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 650.3300170898438,
-   "mark": 6.01,
+   "spot_last": 649.8699951171875,
+   "mark": 6.03,
    "mark_src": "Futu",
-   "unrealized": 599.8
+   "unrealized": 597.8
   },
   {
    "date": "2026-11-18",
@@ -347,10 +347,10 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 58.150001525878906,
-   "mark": 1.105,
+   "spot_last": 58.1150016784668,
+   "mark": 1.115,
    "mark_src": "Futu",
-   "unrealized": 79.8
+   "unrealized": 73.8
   },
   {
    "date": "2026-11-28",
@@ -366,7 +366,7 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 17.079999923706055,
+   "spot_last": 17.19499969482422,
    "mark": 0.275,
    "mark_src": "Futu",
    "unrealized": 169.5
@@ -406,13 +406,16 @@
    "contracts": 1,
    "margin": 3272.5,
    "iv": 0.564,
-   "status": "open",
+   "status": "closed",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 381.0350036621094,
-   "mark": 3.725,
+   "spot_last": 380.7699890136719,
+   "mark": 2.575,
    "mark_src": "Futu",
-   "unrealized": 354.3
+   "unrealized": 469.3,
+   "exit_date": "2026-12-02",
+   "exit_reason": "PT60（mark 2.575 ≤ 40%×credit 7.28）",
+   "realized": 469.3
   }
  ],
  "closed": [
@@ -693,15 +696,31 @@
    "exit_date": "2026-12-01",
    "exit_reason": "PT60（mark 0.325 ≤ 40%×credit 1.00）",
    "realized": 397.8
+  },
+  {
+   "date": "2026-12-01",
+   "sym": "TLN",
+   "spot": 372.4,
+   "short_k": 330.0,
+   "long_k": 290.0,
+   "expiry": "2027-01-15",
+   "credit": 7.28,
+   "contracts": 1,
+   "margin": 3272.5,
+   "iv": 0.564,
+   "status": "closed",
+   "shadow": true,
+   "config": "winner PT60+δ0.28",
+   "spot_last": 380.7699890136719,
+   "mark": 2.575,
+   "mark_src": "Futu",
+   "unrealized": 469.3,
+   "exit_date": "2026-12-02",
+   "exit_reason": "PT60（mark 2.575 ≤ 40%×credit 7.28）",
+   "realized": 469.3
   }
  ],
  "log": [
-  {
-   "date": "2026-11-14",
-   "acts": [
-    "shadow 開倉（簿級 🔴 test-only） DUOL 150.0/135.0 credit 4.2×2張"
-   ]
-  },
   {
    "date": "2026-11-15",
    "acts": []
@@ -864,18 +883,24 @@
    "acts": [
     "PT60 平 TENB 1.00→0.33（Futu mark）realized +398"
    ]
+  },
+  {
+   "date": "2026-12-02",
+   "acts": [
+    "PT60 平 TLN 7.28→2.58（Futu mark）realized +469"
+   ]
   }
  ],
  "summary": {
-  "as_of": "2026-12-02 04:48",
+  "as_of": "2026-12-02 04:53",
   "week": 2,
-  "open_n": 7,
-  "realized": 4388.1,
-  "unrealized": -38.7,
-  "total": 4349.4,
-  "nav_paper": 53494.4,
-  "shadow_n": 7,
-  "margin_used": 20030.09
+  "open_n": 6,
+  "realized": 4857.4,
+  "unrealized": -618.5,
+  "total": 4238.9,
+  "nav_paper": 53383.9,
+  "shadow_n": 6,
+  "margin_used": 16757.59
  },
- "fp": "[2.055, 6.025, 0.46, 2.03, 14.019, 5.95, 4.1, 6.01, 1.1, 0.025, 0.075, 0.875, 0.075, 0.55, 0.0, 1.105, 0.275, 0.325, 3.725, -38.7, 4388.1, 7, 12]"
+ "fp": "[2.055, 6.4, 0.46, 2.03, 14.019, 5.95, 4.25, 6.03, 1.1, 0.025, 0.075, 0.875, 0.075, 0.55, 0.0, 1.115, 0.275, 0.325, 2.575, -618.5, 4857.4, 6, 13]"
 }
