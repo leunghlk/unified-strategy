@@ -39,12 +39,12 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 62.869998931884766,
+   "spot_last": 63.13460159301758,
    "mark_ks": 70.0,
    "mark_kl": 60.0,
-   "mark": 6.05,
+   "mark": 6.0,
    "mark_src": "Futu",
-   "unrealized": -1681.0
+   "unrealized": -1656.0
   },
   {
    "date": "2026-11-11",
@@ -130,10 +130,10 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 425.30999755859375,
-   "mark": 6.3,
+   "spot_last": 425.4100036621094,
+   "mark": 6.1,
    "mark_src": "Futu",
-   "unrealized": 373.8
+   "unrealized": 393.8
   },
   {
    "date": "2026-11-14",
@@ -149,7 +149,7 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 154.11000061035156,
+   "spot_last": 154.35499572753906,
    "mark": 4.9,
    "mark_src": "Futu",
    "unrealized": -142.4
@@ -168,10 +168,10 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 646.1199951171875,
-   "mark": 6.26,
+   "spot_last": 644.655029296875,
+   "mark": 6.23,
    "mark_src": "Futu",
-   "unrealized": 574.8
+   "unrealized": 577.8
   },
   {
    "date": "2026-11-18",
@@ -347,10 +347,10 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 57.25,
-   "mark": 1.25,
+   "spot_last": 57.415000915527344,
+   "mark": 1.225,
    "mark_src": "Futu",
-   "unrealized": -7.2
+   "unrealized": 7.8
   },
   {
    "date": "2026-11-28",
@@ -363,13 +363,16 @@
    "contracts": 15,
    "margin": 2400.0,
    "iv": 0.9620000000000001,
-   "status": "open",
+   "status": "closed",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 16.950000762939453,
-   "mark": 0.525,
-   "mark_src": "BS",
-   "unrealized": -206.12
+   "spot_last": 16.885000228881836,
+   "mark": 0.15,
+   "mark_src": "Futu",
+   "unrealized": 357.0,
+   "exit_date": "2026-12-03",
+   "exit_reason": "PT60（mark 0.150 ≤ 40%×credit 0.40）",
+   "realized": 357.0
   },
   {
    "date": "2026-12-01",
@@ -435,10 +438,10 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 255.00999450683594,
-   "mark": 6.495,
-   "mark_src": "BS",
-   "unrealized": -83.7
+   "spot_last": 255.52499389648438,
+   "mark": 5.765,
+   "mark_src": "Futu",
+   "unrealized": -10.7
   },
   {
    "date": "2026-12-02",
@@ -454,10 +457,10 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 48.150001525878906,
-   "mark": 1.233,
-   "mark_src": "BS",
-   "unrealized": -572.65,
+   "spot_last": 48.15999984741211,
+   "mark": 1.2,
+   "mark_src": "Futu",
+   "unrealized": -556.0,
    "mark_ks": 45.0,
    "mark_kl": 39.0
   }
@@ -766,13 +769,31 @@
    "realized": 469.3,
    "noexec": true,
    "noexec_note": "12-01 入場 mid 假設（TLN 7.28/TENB 1.00）真鏈 executable-worst 負數（−0.20/−0.65）真倉開唔到——剔出戰績口徑（12-02 岩價制）"
+  },
+  {
+   "date": "2026-11-28",
+   "sym": "RPD",
+   "spot": 17.07,
+   "short_k": 14.0,
+   "long_k": 12.0,
+   "expiry": "2027-01-15",
+   "credit": 0.4,
+   "contracts": 15,
+   "margin": 2400.0,
+   "iv": 0.9620000000000001,
+   "status": "closed",
+   "shadow": true,
+   "config": "winner PT60+δ0.28",
+   "spot_last": 16.885000228881836,
+   "mark": 0.15,
+   "mark_src": "Futu",
+   "unrealized": 357.0,
+   "exit_date": "2026-12-03",
+   "exit_reason": "PT60（mark 0.150 ≤ 40%×credit 0.40）",
+   "realized": 357.0
   }
  ],
  "log": [
-  {
-   "date": "2026-11-16",
-   "acts": []
-  },
   {
    "date": "2026-11-17",
    "acts": []
@@ -940,18 +961,24 @@
     "shadow 開倉（簿級 🔴 test-only） ZS 230.0/200.0 credit 5.67×1張",
     "shadow 開倉（簿級 🔴 test-only） TENB 44.0/39.0 credit 0.1×5張"
    ]
+  },
+  {
+   "date": "2026-12-03",
+   "acts": [
+    "PT60 平 RPD 0.40→0.15（Futu mark）realized +357"
+   ]
   }
  ],
  "summary": {
-  "as_of": "2026-12-03 00:53",
+  "as_of": "2026-12-03 00:58",
   "week": 2,
-  "open_n": 8,
-  "realized": 3990.3,
-  "unrealized": -1744.47,
-  "total": 2245.83,
-  "nav_paper": 51390.83,
-  "shadow_n": 8,
-  "margin_used": 21640.59
+  "open_n": 7,
+  "realized": 4347.3,
+  "unrealized": -1385.7,
+  "total": 2961.6,
+  "nav_paper": 52106.6,
+  "shadow_n": 7,
+  "margin_used": 19240.59
  },
- "fp": "[2.055, 6.05, 0.46, 2.03, 14.019, 6.3, 4.9, 6.26, 1.1, 0.025, 0.075, 0.875, 0.075, 0.55, 0.0, 1.25, 0.525, 0.325, 2.575, 6.495, 1.233, -1744.47, 3990.3, 8, 13]"
+ "fp": "[2.055, 6.0, 0.46, 2.03, 14.019, 6.1, 4.9, 6.23, 1.1, 0.025, 0.075, 0.875, 0.075, 0.55, 0.0, 1.225, 0.15, 0.325, 2.575, 5.765, 1.2, -1385.7, 4347.3, 7, 14]"
 }
