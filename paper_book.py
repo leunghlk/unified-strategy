@@ -310,10 +310,10 @@ def _run(mode):
     with open(LADDER_STATE, "w") as f:
         json.dump(lad, f, indent=1, ensure_ascii=False)
 
-    # 3) 匯總
+    # 3) 匯總（⭐12-02 岩價制：noexec 倉（真倉開唔到嘅 mid 假設入場）剔除戰績口徑）
     opens = [e for e in book["entries"] if e["status"] == "open"]
-    realized = sum(e.get("realized", 0.0) for e in book["closed"])
-    unreal = sum(e.get("unrealized", 0.0) for e in opens)
+    realized = sum(e.get("realized", 0.0) for e in book["closed"] if not e.get("noexec"))
+    unreal = sum(e.get("unrealized", 0.0) for e in opens if not e.get("noexec"))
     book["summary"] = dict(as_of=datetime.now().strftime("%Y-%m-%d %H:%M"),
                            week=weeks_in(book.get("started", START)),
                            open_n=len(opens), realized=round(realized, 2),
