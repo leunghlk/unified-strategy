@@ -113,6 +113,41 @@ def chain_mid(sym, expiry, ks, kl):
     return None, None, ks, kl
 
 
+def chain_exec(sym, expiry, ks, kl):
+    """⭐12-02 岩價制（用戶令「岩價先好落，唔追價」）：executable-worst＝短腿 bid−長腿 ask
+    （真落盤最壞可收價）。→ (worst|None, ks_used, kl_used)；任一腿 bid/ask 缺＝None
+    （fail-closed skip——跟真倉同一把尺，唔會 mid 假設灌大戰績）。"""
+    try:
+        import urllib.request as _ur
+        _u = ("http://127.0.0.1:8765/options/chain?code=US.%s&expiry=%s&secret=%s"
+              % (sym, expiry, BRIDGE_SECRET))
+        _d = json.loads(_ur.urlopen(_u, timeout=20).read().decode("utf-8", "replace"))
+        if not _d.get("ok"):
+            return None, ks, kl
+        _ba = {}
+        for _e in (_d.get("expiries") or []):
+            if _e.get("expiry") != expiry:
+                continue
+            for _r in (_e.get("rows") or []):
+                if str(_r.get("type", "")).upper() != "PUT":
+                    continue
+                _k, _b, _a = _r.get("strike"), _r.get("bid"), _r.get("ask")
+                if _k is not None and _b is not None and _a is not None and _a > 0:
+                    _ba[float(_k)] = (_b, _a)
+        def _pick(k):
+            if k in _ba:
+                return k
+            _tol = max(k * 0.05, 2.5)
+            _cands = [x for x in _ba if abs(x - k) <= _tol]
+            return min(_cands, key=lambda x: abs(x - k)) if _cands else None
+        _ku, _lu = _pick(float(ks)), _pick(float(kl))
+        if _ku is not None and _lu is not None:
+            return round(_ba[_ku][0] - _ba[_lu][1], 3), _ku, _lu
+    except Exception:
+        pass
+    return None, ks, kl
+
+
 def weeks_in(started):
     try:
         d0 = date.fromisoformat(started)
@@ -213,6 +248,14 @@ def _run(mode):
         for c in (td.get("paper_candidates") or []):
             if c["sym"] in opens:
                 continue
+            # ⭐12-02 岩價制（1:1 同真倉同一把尺）：executable-worst ≥ max(10%×寬度,$1.50) 先開；
+            #    過唔到＝真倉都開唔到 → paper 同步 skip（12-01 TLN 實錄：mid 7.28 真鏈 worst −0.20）
+            _cw, _ku, _lu = chain_exec(c["sym"], c["expiry"], c["short_k"], c["long_k"])
+            _cmin = max((float(c["short_k"]) - float(c["long_k"])) * 0.10, 1.50)
+            if _cw is None or _cw < _cmin:
+                acts.append("skip %s（executable-worst %s ＜ 最低線 %.2f——真倉同一把尺，唔追價）"
+                            % (c["sym"], ("$%.2f" % _cw) if _cw is not None else "冇價", _cmin))
+                continue
             try:
                 iv = float(c.get("iv_used") or 35) / 100.0
             except Exception:
@@ -220,15 +263,15 @@ def _run(mode):
             sh = bool(blocked)
             book["entries"].append(dict(
                 date=today_iso, sym=c["sym"], spot=c["spot"], short_k=c["short_k"], long_k=c["long_k"],
-                expiry=c["expiry"], credit=float(c["credit"]), contracts=int(c["contracts"]),
+                expiry=c["expiry"], credit=float(c["credit"]), credit_worst=_cw, contracts=int(c["contracts"]),
                 margin=float(c["margin"]), iv=iv, status="open", shadow=sh, config="winner PT60+δ0.28"))
             acts.append(("shadow 開倉（簿級 🔴 test-only）" if sh else "開 paper 倉") +
                         " %s %s/%s credit %s×%d張" % (c["sym"], c["short_k"], c["long_k"], c["credit"], c["contracts"]))
 
     # 2.5) ⭐ L5 梯式 de-gross trim（11-17 paper 台啟用；ratchet 只升唔降）
     opens = [e for e in book["entries"] if e["status"] == "open"]
-    realized = sum(e.get("realized", 0.0) for e in book["closed"])
-    unreal = sum(e.get("unrealized", 0.0) for e in opens)
+    realized = sum(e.get("realized", 0.0) for e in book["closed"] if not e.get("noexec"))
+    unreal = sum(e.get("unrealized", 0.0) for e in opens if not e.get("noexec"))
     try:
         lad = json.load(open(LADDER_STATE))
     except Exception:
