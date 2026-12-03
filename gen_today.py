@@ -957,7 +957,7 @@ def _validate_legs(cands):
         try:
             _bc = bridge_chain(_c.get("sym"), _c.get("expiry"))
             if not _bc:
-                _st, _why = "⚠️ 無鏈", "bridge 攞唔到報價——fail-closed 當封，唔好落"
+                _st, _why = "⚠️ 無鏈", "bridge 攞唔到報價（開市前/收市後定價窗屬預期）——fail-closed 當封，唔好落；開市後 board trigger 自動補價"
             else:
                 _ls = _ll = None
                 for _r in _bc.get("puts", []):

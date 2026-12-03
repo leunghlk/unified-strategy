@@ -159,6 +159,18 @@ def main():
                 flips.append("%s %s→%s" % (k, cur[k], p[k]))
         age = time.time() - os.path.getmtime(TODAY)
         fallback = age >= 1800
+        # ⭐12-03 無鏈自動補價 lane（user 令「fix them all asap」）：開市中候選仲有
+        #    ⚠️無鏈／BS 未刷價 row → 當 fallback 觸發即刻重跑 gen（21:35 gen 係開市前定價，
+        #    舊 fallback30m 要等 mtime 老化，開市後殘窗 ~35 分鐘；呢度壓到 ~5-10 分鐘）。
+        #    gen 重跑後 src 變鏈 mid → 條件自動失效，self-limiting。
+        try:
+            _stale = any(("無鏈" in str((c.get("status") or ""))
+                          or str(c.get("src") or "").startswith("BS"))
+                         for c in (old_doc.get("candidates") or []))
+            if _stale:
+                fallback = True
+        except Exception:
+            pass
         if not flips and not fallback:
             return
         reason = "flip" if flips else "fallback30m"
