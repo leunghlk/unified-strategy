@@ -443,16 +443,16 @@
    "iv": 0.899,
    "status": "open",
    "shadow": true,
-   "mark": 3.425,
+   "mark": 3.23,
    "mark_src": "Futu",
    "track": "std",
    "dte_td": 6,
    "pool": "117",
    "config": "satellite 10td+PT50+δ0.30 池=117+C96",
    "rv21_pctl": 92.5,
-   "spot_last": 166.60000610351562,
-   "close_worst": 4.03,
-   "unrealized": -102.7
+   "spot_last": 165.4499969482422,
+   "close_worst": 4.58,
+   "unrealized": -83.2
   },
   {
    "date": "2026-12-01",
@@ -524,16 +524,16 @@
    "iv": 0.478,
    "status": "open",
    "shadow": true,
-   "mark": 3.275,
+   "mark": 3.425,
    "mark_src": "Futu",
    "track": "std",
    "dte_td": 11,
    "pool": "C96",
    "config": "satellite 10td+PT50+δ0.30 池=117+C96",
    "rv21_pctl": 90.2,
-   "spot_last": 258.7300109863281,
-   "close_worst": 4.1,
-   "unrealized": -58.7
+   "spot_last": 259.5899963378906,
+   "close_worst": 4.8,
+   "unrealized": -73.7
   },
   {
    "date": "2026-12-03",
@@ -549,13 +549,16 @@
    "iv": 1.068,
    "status": "open",
    "shadow": true,
-   "mark": 2.135,
+   "mark": 1.675,
    "mark_src": "Futu",
    "track": "std",
    "dte_td": 11,
    "pool": "117",
    "config": "satellite 10td+PT50+δ0.30 池=117+C96",
-   "rv21_pctl": 95.0
+   "rv21_pctl": 95.0,
+   "spot_last": 196.66000366210938,
+   "close_worst": 3.52,
+   "unrealized": 44.8
   },
   {
    "date": "2026-12-03",
@@ -569,15 +572,21 @@
    "contracts": 1,
    "margin": 1668.0,
    "iv": 0.805,
-   "status": "open",
+   "status": "closed",
    "shadow": true,
-   "mark": 3.32,
+   "mark": 1.4,
    "mark_src": "Futu",
    "track": "std",
    "dte_td": 11,
    "pool": "117",
    "config": "satellite 10td+PT50+δ0.30 池=117+C96",
-   "rv21_pctl": 91.2
+   "rv21_pctl": 91.2,
+   "spot_last": 260.95001220703125,
+   "close_worst": 2.01,
+   "unrealized": 190.8,
+   "exit_date": "2026-12-03",
+   "exit_reason": "PT50（mark 1.400 ≤ 50%×credit 3.32）",
+   "realized": 190.8
   }
  ],
  "closed": [
@@ -1064,16 +1073,37 @@
    "exit_date": "2026-12-02",
    "exit_reason": "PT50（mark 2.525 ≤ 50%×credit 5.05）",
    "realized": 251.3
+  },
+  {
+   "date": "2026-12-03",
+   "sym": "CRWD",
+   "spot": 239.25,
+   "short_k": 220.0,
+   "long_k": 200.0,
+   "expiry": "2026-12-18",
+   "credit": 3.32,
+   "credit_worst": 3.09,
+   "contracts": 1,
+   "margin": 1668.0,
+   "iv": 0.805,
+   "status": "closed",
+   "shadow": true,
+   "mark": 1.4,
+   "mark_src": "Futu",
+   "track": "std",
+   "dte_td": 11,
+   "pool": "117",
+   "config": "satellite 10td+PT50+δ0.30 池=117+C96",
+   "rv21_pctl": 91.2,
+   "spot_last": 260.95001220703125,
+   "close_worst": 2.01,
+   "unrealized": 190.8,
+   "exit_date": "2026-12-03",
+   "exit_reason": "PT50（mark 1.400 ≤ 50%×credit 3.32）",
+   "realized": 190.8
   }
  ],
  "log": [
-  {
-   "date": "2026-11-14",
-   "acts": [
-    "🧪 簿級 test-only 開倉（C96+117·真鏈·worst 5.55） AMD 480.0/430.0 2026-11-27 mid 6.69×1張（dte 10）",
-    "跳過合計 48（hiIV閘 36〔例：UI(無真鏈)、UI w6(無真 width 格)、LLY hiIV 68<90〕／未過最低線(worst) 8／width<15 2／無真鏈 2）——寧願不做"
-   ]
-  },
   {
    "date": "2026-11-15",
    "acts": [
@@ -1289,20 +1319,28 @@
     "🧪 簿級 test-only 開倉（117·真鏈·worst 3.09） CRWD 220.0/200.0 2026-12-18 mid 3.32×1張（dte 11）",
     "跳過合計 93（hiIV閘 55〔例：MPWR worst9.60<13.00、MPWR w6(無真 width 格)、UI(無真鏈)〕／未過最低線(worst) 10／width<15 0／無真鏈 28）——寧願不做"
    ]
+  },
+  {
+   "date": "2026-12-03",
+   "acts": [
+    "PT50 平 CRWD 3.32→1.40（Futu mark）realized +191",
+    "↻ 贏腿即日回收：今日折 1 張，freed margin 補開（day std 2/7、w6 0/3）",
+    "跳過合計 93（hiIV閘 55〔例：MPWR worst10.50<13.00、MPWR w6(無真 width 格)、UI(無真鏈)〕／未過最低線(worst) 1／width<15 2／無真鏈 35）——寧願不做"
+   ]
   }
  ],
  "config": "satellite 10td+PT50+δ0.30（2026-11-10 三路研究拍板）",
  "summary": {
-  "as_of": "2026-12-03 21:50",
-  "open_n": 4,
-  "realized": 917.2,
-  "unrealized": -161.4,
-  "total": 755.8,
-  "nav_paper": 49900.8,
-  "shadow_n": 4,
-  "margin_used": 6243.5,
-  "closed_n": 18,
-  "std_open_n": 4,
+  "as_of": "2026-12-03 22:30",
+  "open_n": 3,
+  "realized": 1108.0,
+  "unrealized": -112.1,
+  "total": 995.9,
+  "nav_paper": 50140.9,
+  "shadow_n": 3,
+  "margin_used": 4575.5,
+  "closed_n": 19,
+  "std_open_n": 3,
   "w6_open_n": 0,
   "w6_realized": 0,
   "w6_unrealized": 0,
@@ -1312,7 +1350,7 @@
    "w6": 0
   }
  },
- "fp": "[12.55, 7.8, 2.11, 1.315, 2.04, 19.38, 1.85, 3.205, 3.135, 11.3, 2.145, 16.625, 3.07, 1.09, 1.22, 2.45, 3.425, 1.575, 2.525, 3.275, 2.135, 3.32, -161.4, 917.2, 4, 18]",
+ "fp": "[12.55, 7.8, 2.11, 1.315, 2.04, 19.38, 1.85, 3.205, 3.135, 11.3, 2.145, 16.625, 3.07, 1.09, 1.22, 2.45, 3.23, 1.575, 2.525, 3.425, 1.675, 1.4, -112.1, 1108.0, 3, 19]",
  "day": {
   "date": "2026-12-03",
   "std": 2,
