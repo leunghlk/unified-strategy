@@ -39,12 +39,12 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 63.13999938964844,
+   "spot_last": 62.09709930419922,
    "mark_ks": 70.0,
    "mark_kl": 60.0,
-   "mark": 5.875,
-   "mark_src": "Futu",
-   "unrealized": -1593.5
+   "mark": 4.328,
+   "mark_src": "BS",
+   "unrealized": -820.17
   },
   {
    "date": "2026-11-11",
@@ -133,10 +133,10 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 422.3699951171875,
-   "mark": 7.675,
-   "mark_src": "Futu",
-   "unrealized": 236.3
+   "spot_last": 410.9700012207031,
+   "mark": 7.797,
+   "mark_src": "BS",
+   "unrealized": 224.06
   },
   {
    "date": "2026-11-14",
@@ -152,10 +152,10 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 151.66000366210938,
-   "mark": 6.3,
-   "mark_src": "Futu",
-   "unrealized": -422.4
+   "spot_last": 147.5800018310547,
+   "mark": 6.618,
+   "mark_src": "BS",
+   "unrealized": -485.93
   },
   {
    "date": "2026-11-18",
@@ -171,10 +171,10 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 646.2999877929688,
-   "mark": 7.805,
-   "mark_src": "Futu",
-   "unrealized": 420.3
+   "spot_last": 631.760009765625,
+   "mark": 8.521,
+   "mark_src": "BS",
+   "unrealized": 348.67
   },
   {
    "date": "2026-11-18",
@@ -362,10 +362,10 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 57.970001220703125,
-   "mark": 1.215,
-   "mark_src": "Futu",
-   "unrealized": 13.8,
+   "spot_last": 56.72249984741211,
+   "mark": 1.242,
+   "mark_src": "BS",
+   "unrealized": -2.61,
    "noexec": true,
    "noexec_note": "credit 1.25 ＜ 最低線 1.50（寬度 5）——真倉閘 deterministic fail，岩價制剔除",
    "noexec_show": false
@@ -458,13 +458,16 @@
    "contracts": 1,
    "margin": 2433.0,
    "iv": 0.563,
-   "status": "open",
+   "status": "closed",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 264.94000244140625,
-   "mark": 4.955,
-   "mark_src": "Futu",
-   "unrealized": 70.3
+   "spot_last": 297.4599914550781,
+   "mark": 1.828,
+   "mark_src": "BS",
+   "unrealized": 383.02,
+   "exit_date": "2026-12-03",
+   "exit_reason": "PT60（mark 1.828 ≤ 40%×credit 5.67）",
+   "realized": 383.02
   }
  ],
  "closed": [
@@ -813,13 +816,31 @@
    "noexec": true,
    "noexec_note": "credit 0.40 ＜ 最低線 1.50（寬度 2）——真倉閘 deterministic fail，岩價制剔除",
    "noexec_show": false
+  },
+  {
+   "date": "2026-12-02",
+   "sym": "ZS",
+   "spot": 257.89,
+   "short_k": 230.0,
+   "long_k": 200.0,
+   "expiry": "2027-01-15",
+   "credit": 5.67,
+   "contracts": 1,
+   "margin": 2433.0,
+   "iv": 0.563,
+   "status": "closed",
+   "shadow": true,
+   "config": "winner PT60+δ0.28",
+   "spot_last": 297.4599914550781,
+   "mark": 1.828,
+   "mark_src": "BS",
+   "unrealized": 383.02,
+   "exit_date": "2026-12-03",
+   "exit_reason": "PT60（mark 1.828 ≤ 40%×credit 5.67）",
+   "realized": 383.02
   }
  ],
  "log": [
-  {
-   "date": "2026-11-17",
-   "acts": []
-  },
   {
    "date": "2026-11-18",
    "acts": [
@@ -992,18 +1013,24 @@
     "skip RPD（executable-worst $-1.20 ＜ 最低線 1.50——真倉同一把尺，唔追價）",
     "skip TENB（executable-worst $-1.05 ＜ 最低線 1.50——真倉同一把尺，唔追價）"
    ]
+  },
+  {
+   "date": "2026-12-03",
+   "acts": [
+    "PT60 平 ZS 5.67→1.83（BS mark）realized +383"
+   ]
   }
  ],
  "summary": {
-  "as_of": "2026-12-03 21:40",
+  "as_of": "2026-12-03 22:34",
   "week": 2,
-  "open_n": 6,
-  "realized": 1809.5,
-  "unrealized": -1289.0,
-  "total": 520.5,
-  "nav_paper": 49665.5,
-  "shadow_n": 6,
-  "margin_used": 16790.59
+  "open_n": 5,
+  "realized": 2192.52,
+  "unrealized": -733.37,
+  "total": 1459.15,
+  "nav_paper": 50604.15,
+  "shadow_n": 5,
+  "margin_used": 14357.59
  },
- "fp": "[2.055, 5.875, 0.46, 2.03, 14.019, 7.675, 6.3, 7.805, 1.1, 0.025, 0.075, 0.875, 0.075, 0.55, 0.0, 1.215, 0.15, 0.325, 2.575, 4.955, -1289.0, 1809.5, 6, 14]"
+ "fp": "[2.055, 4.328, 0.46, 2.03, 14.019, 7.797, 6.618, 8.521, 1.1, 0.025, 0.075, 0.875, 0.075, 0.55, 0.0, 1.242, 0.15, 0.325, 2.575, 1.828, -733.37, 2192.52, 5, 15]"
 }
