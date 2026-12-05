@@ -42,9 +42,9 @@
    "spot_last": 63.09000015258789,
    "mark_ks": 70.0,
    "mark_kl": 60.0,
-   "mark": 4.206,
-   "mark_src": "BS",
-   "unrealized": -759.12
+   "mark": 5.975,
+   "mark_src": "Futu",
+   "unrealized": -1643.5
   },
   {
    "date": "2026-11-11",
@@ -153,9 +153,9 @@
    "shadow": true,
    "config": "winner PT60+δ0.28",
    "spot_last": 161.3000030517578,
-   "mark": 3.835,
-   "mark_src": "BS",
-   "unrealized": 70.55
+   "mark": 3.95,
+   "mark_src": "Futu",
+   "unrealized": 47.6
   },
   {
    "date": "2026-11-18",
@@ -172,9 +172,9 @@
    "shadow": true,
    "config": "winner PT60+δ0.28",
    "spot_last": 625.7000122070312,
-   "mark": 9.223,
-   "mark_src": "BS",
-   "unrealized": 278.55
+   "mark": 9.05,
+   "mark_src": "Futu",
+   "unrealized": 295.8
   },
   {
    "date": "2026-11-18",
@@ -362,10 +362,10 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 59.759498596191406,
-   "mark": 0.798,
-   "mark_src": "BS",
-   "unrealized": 264.24,
+   "spot_last": 59.7400016784668,
+   "mark": 1.115,
+   "mark_src": "Futu",
+   "unrealized": 73.8,
    "noexec": true,
    "noexec_note": "credit 1.25 ＜ 最低線 1.50（寬度 5）——真倉閘 deterministic fail，岩價制剔除",
    "noexec_show": false
@@ -468,6 +468,22 @@
    "exit_date": "2026-12-03",
    "exit_reason": "PT60（mark 1.828 ≤ 40%×credit 5.67）",
    "realized": 383.02
+  },
+  {
+   "date": "2026-12-05",
+   "sym": "ZS",
+   "spot": 299.18,
+   "short_k": 270.0,
+   "long_k": 240.0,
+   "expiry": "2027-01-15",
+   "credit": 7.0,
+   "credit_worst": 4.0,
+   "contracts": 1,
+   "margin": 2300.0,
+   "iv": 0.622,
+   "status": "open",
+   "shadow": true,
+   "config": "winner PT60+δ0.28"
   }
  ],
  "closed": [
@@ -843,10 +859,6 @@
  "log": [
   {
    "date": "2026-11-19",
-   "acts": []
-  },
-  {
-   "date": "2026-11-19",
    "acts": [
     "PT60 平 CHKP 2.97→1.10（Futu mark）realized +372"
    ]
@@ -1018,18 +1030,28 @@
    "acts": [
     "skip RPD（executable-worst $-0.35 ＜ 最低線 1.50——真倉同一把尺，唔追價）"
    ]
+  },
+  {
+   "date": "2026-12-05",
+   "acts": [
+    "shadow 開倉（簿級 🔴 test-only） ZS 270.0/240.0 credit 7.0×1張",
+    "skip RPD（executable-worst $-0.15 ＜ 最低線 1.50——真倉同一把尺，唔追價）",
+    "skip TENB（executable-worst $-0.85 ＜ 最低線 1.50——真倉同一把尺，唔追價）",
+    "skip QLYS（executable-worst $-2.70 ＜ 最低線 2.00——真倉同一把尺，唔追價）",
+    "skip PANW（executable-worst $-3.40 ＜ 最低線 5.00——真倉同一把尺，唔追價）"
+   ]
   }
  ],
  "summary": {
-  "as_of": "2026-12-05 05:03",
+  "as_of": "2026-12-05 21:40",
   "week": 2,
-  "open_n": 5,
+  "open_n": 6,
   "realized": 2192.52,
-  "unrealized": -561.22,
-  "total": 1631.3,
-  "nav_paper": 50776.3,
-  "shadow_n": 5,
-  "margin_used": 14357.59
+  "unrealized": -1451.3,
+  "total": 741.22,
+  "nav_paper": 49886.22,
+  "shadow_n": 6,
+  "margin_used": 16657.59
  },
- "fp": "[2.055, 4.206, 0.46, 2.03, 14.019, 11.55, 3.835, 9.223, 1.1, 0.025, 0.075, 0.875, 0.075, 0.55, 0.0, 0.798, 0.15, 0.325, 2.575, 1.828, -561.22, 2192.52, 5, 15]"
+ "fp": "[2.055, 5.975, 0.46, 2.03, 14.019, 11.55, 3.95, 9.05, 1.1, 0.025, 0.075, 0.875, 0.075, 0.55, 0.0, 1.115, 0.15, 0.325, 2.575, 1.828, -1, -1451.3, 2192.52, 6, 15]"
 }
