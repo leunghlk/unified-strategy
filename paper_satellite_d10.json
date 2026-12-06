@@ -610,7 +610,10 @@
    "dte_td": 10,
    "pool": "117",
    "config": "satellite 10td+PT50+δ0.30 池=117+C96",
-   "rv21_pctl": 95.2
+   "rv21_pctl": 95.2,
+   "spot_last": 384.010009765625,
+   "close_worst": 8.28,
+   "unrealized": -1.2
   },
   {
    "date": "2026-12-05",
@@ -624,15 +627,21 @@
    "contracts": 1,
    "margin": 3256.0,
    "iv": 0.929,
-   "status": "open",
+   "status": "closed",
    "shadow": true,
-   "mark": 7.44,
+   "mark": 0.0,
    "mark_src": "Futu",
    "track": "std",
    "dte_td": 10,
    "pool": "117",
    "config": "satellite 10td+PT50+δ0.30 池=117+C96",
-   "rv21_pctl": 99.8
+   "rv21_pctl": 99.8,
+   "spot_last": 466.6099853515625,
+   "close_worst": 5.0,
+   "unrealized": 742.8,
+   "exit_date": "2026-12-06",
+   "exit_reason": "PT50（mark 0.000 ≤ 50%×credit 7.44）",
+   "realized": 742.8
   },
   {
    "date": "2026-12-05",
@@ -654,7 +663,32 @@
    "dte_td": 10,
    "pool": "117",
    "config": "satellite 10td+PT50+δ0.30 池=117+C96",
-   "rv21_pctl": 96.0
+   "rv21_pctl": 96.0,
+   "spot_last": 267.30999755859375,
+   "close_worst": 5.65,
+   "unrealized": -1.2
+  },
+  {
+   "date": "2026-12-06",
+   "sym": "PANW",
+   "spot": 470.3,
+   "short_k": 430.0,
+   "long_k": 390.0,
+   "expiry": "2026-12-18",
+   "credit": 7.44,
+   "credit_worst": 6.65,
+   "contracts": 1,
+   "margin": 3256.0,
+   "iv": 0.929,
+   "status": "open",
+   "shadow": true,
+   "mark": 7.44,
+   "mark_src": "Futu",
+   "track": "std",
+   "dte_td": 10,
+   "pool": "117",
+   "config": "satellite 10td+PT50+δ0.30 池=117+C96",
+   "rv21_pctl": 99.8
   }
  ],
  "closed": [
@@ -1169,18 +1203,37 @@
    "exit_date": "2026-12-03",
    "exit_reason": "PT50（mark 1.400 ≤ 50%×credit 3.32）",
    "realized": 190.8
+  },
+  {
+   "date": "2026-12-05",
+   "sym": "PANW",
+   "spot": 470.3,
+   "short_k": 430.0,
+   "long_k": 390.0,
+   "expiry": "2026-12-18",
+   "credit": 7.44,
+   "credit_worst": 6.65,
+   "contracts": 1,
+   "margin": 3256.0,
+   "iv": 0.929,
+   "status": "closed",
+   "shadow": true,
+   "mark": 0.0,
+   "mark_src": "Futu",
+   "track": "std",
+   "dte_td": 10,
+   "pool": "117",
+   "config": "satellite 10td+PT50+δ0.30 池=117+C96",
+   "rv21_pctl": 99.8,
+   "spot_last": 466.6099853515625,
+   "close_worst": 5.0,
+   "unrealized": 742.8,
+   "exit_date": "2026-12-06",
+   "exit_reason": "PT50（mark 0.000 ≤ 50%×credit 7.44）",
+   "realized": 742.8
   }
  ],
  "log": [
-  {
-   "date": "2026-11-17",
-   "acts": [
-    "dte≤3 硬平 TMO realized -434（wheel320 教訓閘）",
-    "↻ 贏腿即日回收：今日折 1 張，freed margin 補開（day std 0/7、w6 0/3）",
-    "🧪 簿級 test-only 開倉（C96·真鏈·worst 2.95） PSX 250.0/225.0 2026-11-27 mid 3.60×1張（dte 9）",
-    "跳過合計 47（hiIV閘 37〔例：UI(無真鏈)、UI w6(無真 width 格)、LLY hiIV 68<90〕／未過最低線(worst) 7／width<15 1／無真鏈 2）——寧願不做"
-   ]
-  },
   {
    "date": "2026-11-17",
    "acts": [
@@ -1398,33 +1451,41 @@
     "🧪 簿級 test-only 開倉（117·真鏈·worst 3.42） CRWD 247.5/222.5 2026-12-18 mid 4.54×1張（dte 10）",
     "跳過合計 69（hiIV閘 47〔例：UI(無真鏈)、UI w6(無真 width 格)、MPWR worst7.10<12.00〕／未過最低線(worst) 11／width<15 3／無真鏈 8）——寧願不做"
    ]
+  },
+  {
+   "date": "2026-12-06",
+   "acts": [
+    "PT50 平 PANW 7.44→0.00（Futu mark）realized +743",
+    "🧪 簿級 test-only 開倉（117·真鏈·worst 6.65） PANW 430.0/390.0 2026-12-18 mid 7.44×1張（dte 10）",
+    "跳過合計 67（hiIV閘 47〔例：UI(無真鏈)、UI w6(無真 width 格)、MPWR worst7.10<12.00〕／未過最低線(worst) 9／width<15 3／無真鏈 8）——寧願不做"
+   ]
   }
  ],
  "config": "satellite 10td+PT50+δ0.30（2026-11-10 三路研究拍板）",
  "summary": {
-  "as_of": "2026-12-05 21:50",
+  "as_of": "2026-12-06 21:50",
   "open_n": 6,
-  "realized": 1108.0,
-  "unrealized": -165.1,
-  "total": 942.9,
-  "nav_paper": 50087.9,
+  "realized": 1850.8,
+  "unrealized": -167.5,
+  "total": 1683.3,
+  "nav_paper": 50828.3,
   "shadow_n": 6,
   "margin_used": 12759.0,
-  "closed_n": 19,
+  "closed_n": 20,
   "std_open_n": 6,
   "w6_open_n": 0,
   "w6_realized": 0,
   "w6_unrealized": 0,
   "day": {
-   "date": "2026-12-05",
-   "std": 3,
+   "date": "2026-12-06",
+   "std": 1,
    "w6": 0
   }
  },
- "fp": "[12.55, 7.8, 2.11, 1.315, 2.04, 19.38, 1.85, 3.205, 3.135, 11.3, 2.145, 16.625, 3.07, 1.09, 1.22, 2.45, 4.645, 1.575, 2.525, 1.5, 2.715, 1.4, 6.19, 7.44, 4.535, -165.1, 1108.0, 6, 19]",
+ "fp": "[12.55, 7.8, 2.11, 1.315, 2.04, 19.38, 1.85, 3.205, 3.135, 11.3, 2.145, 16.625, 3.07, 1.09, 1.22, 2.45, 4.645, 1.575, 2.525, 1.5, 2.715, 1.4, 6.19, 0.0, 4.535, 7.44, -167.5, 1850.8, 6, 20]",
  "day": {
-  "date": "2026-12-05",
-  "std": 3,
+  "date": "2026-12-06",
+  "std": 1,
   "w6": 0
  }
 }
