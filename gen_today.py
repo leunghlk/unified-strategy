@@ -1486,7 +1486,20 @@ out = dict(
     config=dict(live="基座 δ0.30/PT50/spr10/35td（拍板④）", shadow="winner δ0.28/PT60 paper 影子 2 週（11-17 無甩嘢切真倉）"),
     notes=notes,
 )
-json.dump(out, open(OUT_JSON, "w"), ensure_ascii=False, indent=1)
+# ⭐12-14 根修（PEP 136/122 實錄）：鏈 mid NaN 寫入 today.json → Python json.dump 落 NaN 字面
+#   → 瀏覽器 JSON.parse 全頁炸（「Unexpected token 'N'」）→ 成版「載入中」卡死。
+#   寫檔前消毒：所有 float NaN／±Inf → null（JSON 合法，前端 null-guard 已有）。
+def _san(o):
+    if isinstance(o, float):
+        return None if (o != o or o in (float("inf"), float("-inf"))) else o
+    if isinstance(o, dict):
+        return {k: _san(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_san(v) for v in o]
+    return o
+
+out = _san(out)
+json.dump(out, open(OUT_JSON, "w"), ensure_ascii=False, indent=1, allow_nan=False)
 print("today.json written %s | verdict=%s | cand=%d(AI%d+C96%d) | breadth=%s(5d %s bell=%s RSP%s) | vix=%s" %
       (out["as_of"], verdict_level, len(candidates),
        len([c for c in candidates if not c.get("pool")]), len(c96_candidates),
