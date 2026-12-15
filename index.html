@@ -374,6 +374,10 @@ input[type=number]{width:110px;padding:6px 8px;border:1px solid var(--line);bord
 <!-- ═══════════ T4 回本路徑 ═══════════ -->
 <div id="t4" class="tabc" style="display:none">
   <div class="card">
+    <h3>📥 入金紀錄（本金帳——入金唔當回血）</h3>
+    <div id="depTable" class="desc">載入中…</div>
+  </div>
+  <div class="card">
     <h3>💰 740K 回本矩陣（本金 422,349＝382,349＋12-15 入金 40,000；投資缺口 317,651 不變——net loss 400k 只由 investments 返）</h3>
     <div class="table-scroll"><table>
       <thead><tr><th>每月注資</th><th class="num">median 12.42%</th><th class="num">最靚窗</th><th class="num">worst 窗（−14%）</th></tr></thead>
@@ -1662,6 +1666,20 @@ function krActRender(){
 }
 setInterval(krActRender,5000);krActRender();
 krLoad(false);
+/* ═══ 📥 入金紀錄（本金帳）— deposits.json：入金＝本金＋回本線同額推高，唔當回血 ═══ */
+function loadDeposits(){
+  var el=document.getElementById('depTable');if(!el)return;
+  fetch('deposits.json?v='+Date.now()).then(function(r){return r.json();}).then(function(d){
+    var base=(d.baseline&&d.baseline.principal)||0,sum=0;
+    var rows=(d.deposits||[]).map(function(x){sum+=Number(x.amount)||0;
+      return '<tr><td style="white-space:nowrap">'+x.date+'</td><td class="num" style="color:#15803d;font-weight:700">+HK$'+Number(x.amount).toLocaleString()+'</td><td class="small">'+(x.account||'—')+'</td><td class="small">'+(x.note||'')+'</td></tr>';}).join('');
+    var cum=base+sum;
+    el.innerHTML='<div class="note" style="margin-top:2px;color:#b45309">'+(d.rule||'')+'</div>'+
+      '<div class="table-scroll"><table><thead><tr><th>日期</th><th class="num">金額</th><th>帳戶</th><th>備註</th></tr></thead><tbody>'+rows+'</tbody>'+
+      '<tfoot><tr style="border-top:2px solid #e2e8f0;font-weight:700;background:#f8fafc"><td>本金基數（'+((d.baseline&&d.baseline.as_of)||'—')+'）</td><td class="num">HK$'+base.toLocaleString()+'</td><td colspan="2" class="small">累計入金 HK$'+sum.toLocaleString()+' → <b>本金底數 HK$'+cum.toLocaleString()+'</b>（回本線＝本金＋400K）</td></tr></tfoot></table></div>';
+  }).catch(function(){el.innerHTML='<div class="note">deposits.json 讀唔到。</div>';});
+}
+loadDeposits();
 loadMarket();loadToday();countdown();drawProg();setInterval(loadMarket,120000);setInterval(loadToday,300000);
 </script>
 </body>
