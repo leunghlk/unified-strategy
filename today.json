@@ -9,7 +9,7 @@
     "checks": [
      {
       "q": "VIX > 32？",
-      "v": "VIX 25.1",
+      "v": "VIX 25.2",
       "hit": false,
       "yes": "⛔全停",
       "no": "→A2"
@@ -23,7 +23,7 @@
      },
      {
       "q": "SPX < SMA200（熊門）？",
-      "v": "SPX 6925.18 vs SMA200 7374.8＝bear",
+      "v": "SPX 6923.98 vs SMA200 7374.79＝bear",
       "hit": true,
       "yes": "🔴熊門：單名封指數照",
       "no": "→A4"
@@ -57,7 +57,7 @@
      },
      {
       "q": "指數腿（SPX/XSP PCS）？",
-      "v": "VIX 25.1＋regime collapse＋RED=True（floor20：VIX≥20 先開）",
+      "v": "VIX 25.2＋regime collapse＋RED=True（floor20：VIX≥20 先開）",
       "hit": true,
       "yes": "封（VIX<20 冇肉／塌陷／RED 停新開）",
       "no": "✅ 開（δ 錨 0.29／部署底 0.25）"
@@ -97,7 +97,7 @@
     "checks": [
      {
       "q": "單腿 ≤5% NAV｜cum ≤12% NAV",
-      "v": "今日 cum margin=4490.73（cap 12%=5897.41）",
+      "v": "今日 cum margin=4489.78（cap 12%=5897.41）",
       "hit": null,
       "yes": "",
       "no": "超＝唔開（裂口日唯一防線，止蝕盤防唔到單夜×4）"
@@ -168,15 +168,15 @@
   ],
   "stop_protocol": null
  },
- "as_of": "2026-12-16 02:54 HKT",
+ "as_of": "2026-12-16 03:05 HKT",
  "bar_date": "2026-12-15",
  "data_fresh": true,
  "intraday": true,
  "market": {
-  "spx": 6925.18,
-  "spx_chg": -0.85,
-  "vix": 25.06,
-  "vix_chg": 0.45,
+  "spx": 6923.98,
+  "spx_chg": -0.87,
+  "vix": 25.18,
+  "vix_chg": 0.57,
   "vix_band": "20-32",
   "band_action": "XSP 帶位開窗——惟雷達 RED：指數腿停新開（roadmap B2 封）；C96 豁免腿照規則",
   "breadth": 26.1,
@@ -186,7 +186,7 @@
   "rsp_above": false,
   "rsp_below_recent5": true,
   "mkt_gate_bad": true,
-  "spx_sma200": 7374.8,
+  "spx_sma200": 7374.79,
   "mkt_state": "bear",
   "et_note": "ET 而家 2026-12-15 週二——開市中，下列價＝現價（延遲約 0–15 分）",
   "bar_wd": "週二"
@@ -225,12 +225,12 @@
  "screen": [
   {
    "sym": "RBLX",
-   "mom63": 50.6,
-   "close": 71.43,
+   "mom63": 50.2,
+   "close": 71.26,
    "rv21_pctl": 66.0,
    "earn_td": -34,
    "earn_label": null,
-   "chg1d": 1.32,
+   "chg1d": 1.08,
    "iv": "全",
    "earn": "ok",
    "gap": "ok"
@@ -242,19 +242,19 @@
    "rv21_pctl": 89.0,
    "earn_td": -27,
    "earn_label": null,
-   "chg1d": 0.54,
+   "chg1d": 0.51,
    "iv": "全",
    "earn": "ok",
    "gap": "ok"
   },
   {
    "sym": "TENB",
-   "mom63": 45.5,
-   "close": 52.92,
+   "mom63": 44.8,
+   "close": 52.68,
    "rv21_pctl": 94.0,
    "earn_td": -35,
    "earn_label": null,
-   "chg1d": 1.35,
+   "chg1d": 0.9,
    "iv": "全",
    "earn": "ok",
    "gap": "ok"
@@ -262,11 +262,11 @@
   {
    "sym": "MOD",
    "mom63": 40.0,
-   "close": 253.66,
+   "close": 253.58,
    "rv21_pctl": 96.0,
    "earn_td": -35,
    "earn_label": null,
-   "chg1d": 0.28,
+   "chg1d": 0.25,
    "iv": "全",
    "earn": "ok",
    "gap": "ok"
@@ -274,23 +274,23 @@
   {
    "sym": "ZS",
    "mom63": 35.1,
-   "close": 258.76,
+   "close": 258.73,
    "rv21_pctl": 95.0,
    "earn_td": -11,
    "earn_label": null,
-   "chg1d": 1.99,
+   "chg1d": 1.98,
    "iv": "全",
    "earn": "ok",
    "gap": "ok"
   },
   {
    "sym": "S",
-   "mom63": 34.9,
-   "close": 31.26,
+   "mom63": 34.7,
+   "close": 31.21,
    "rv21_pctl": 99.0,
    "earn_td": -15,
    "earn_label": null,
-   "chg1d": 3.07,
+   "chg1d": 2.9,
    "iv": "全",
    "earn": "ok",
    "gap": "ok"
@@ -299,7 +299,7 @@
  "candidates": [
   {
    "sym": "RBLX",
-   "spot": 71.43,
+   "spot": 71.26,
    "short_k": 65.0,
    "long_k": 58.0,
    "expiry": "2027-01-29",
@@ -313,13 +313,14 @@
    "premium_in": 712.0,
    "margin": 2088.0,
    "cash_after": 49857.12,
-   "iv_used": 64.2,
+   "iv_used": 63.5,
    "src": "鏈 mid（Futu OpenD）",
    "delta": 0.3,
    "rv21_pctl": 66.0,
    "earn_td": -34,
-   "status": "⚠️ 無鏈",
-   "status_why": "bridge 攞唔到報價（開市前/收市後定價窗屬預期）——fail-closed 當封，唔好落；開市後 board trigger 自動補價"
+   "exec_credit": 1.14,
+   "status": "✅ 可落",
+   "status_why": "短腿 22% 過閘；長腿（買）mid spread 39% 闊——只准 combo 限價落，唔准逐腿市價；可執行 $1.14 對 mid $1.78（−36%）"
   },
   {
    "sym": "RPD",
@@ -333,10 +334,10 @@
    "width_pct": 10,
    "credit_min": 1.5,
    "contracts": 17,
-   "max_loss": 2402.73,
-   "premium_in": 997.27,
-   "margin": 2402.73,
-   "cash_after": 50142.38,
+   "max_loss": 2401.78,
+   "premium_in": 998.22,
+   "margin": 2401.78,
+   "cash_after": 50143.34,
    "iv_used": 90.7,
    "src": "BS(RV21×1.10)",
    "delta": 0.3,
@@ -349,18 +350,18 @@
  "paper_candidates": [
   {
    "sym": "RBLX",
-   "spot": 71.43,
-   "short_k": 64.0,
-   "long_k": 57.0,
+   "spot": 71.26,
+   "short_k": 69.0,
+   "long_k": 60.0,
    "expiry": "2027-01-29",
    "dte_td": 32,
-   "credit": 1.55,
-   "credit_worst": 1.05,
+   "credit": 3.12,
+   "credit_worst": 2.21,
    "contracts": 4,
-   "premium_in": 622.0,
-   "margin": 2178.0,
-   "iv_used": 65.8,
-   "src": "鏈 mid（Futu OpenD）",
+   "premium_in": 1246.0,
+   "margin": 2354.0,
+   "iv_used": 48.8,
+   "src": "鏈 mid（延遲價）",
    "delta": 0.28,
    "pt": "PT60"
   },
@@ -374,8 +375,8 @@
    "credit": 0.59,
    "credit_worst": null,
    "contracts": 17,
-   "premium_in": 997.27,
-   "margin": 2402.73,
+   "premium_in": 998.22,
+   "margin": 2401.78,
    "iv_used": 90.7,
    "src": "BS(RV21×1.10)",
    "delta": 0.28,
@@ -383,16 +384,16 @@
   },
   {
    "sym": "TENB",
-   "spot": 52.92,
+   "spot": 52.68,
    "short_k": 47.0,
    "long_k": 42.0,
    "expiry": "2027-01-29",
    "dte_td": 32,
-   "credit": 1.32,
+   "credit": 1.35,
    "credit_worst": null,
    "contracts": 6,
-   "premium_in": 790.69,
-   "margin": 2209.31,
+   "premium_in": 808.91,
+   "margin": 2191.09,
    "iv_used": 66.8,
    "src": "BS(RV21×1.10)",
    "delta": 0.28,
@@ -400,35 +401,35 @@
   },
   {
    "sym": "MOD",
-   "spot": 253.66,
-   "short_k": 250.0,
-   "long_k": 225.0,
+   "spot": 253.58,
+   "short_k": 245.0,
+   "long_k": 200.0,
    "expiry": "2027-01-29",
    "dte_td": 32,
-   "credit": 0.2,
-   "credit_worst": 0.01,
+   "credit": 15.46,
+   "credit_worst": null,
    "contracts": 1,
-   "premium_in": 20.0,
-   "margin": 2480.0,
-   "iv_used": 8.8,
-   "src": "鏈 mid（Futu OpenD）",
+   "premium_in": 1546.18,
+   "margin": 2953.82,
+   "iv_used": 72.1,
+   "src": "BS(RV21×1.10)·K貼鏈",
    "delta": 0.28,
    "pt": "PT60"
   },
   {
    "sym": "ZS",
-   "spot": 258.76,
-   "short_k": 230.0,
-   "long_k": 205.0,
+   "spot": 258.73,
+   "short_k": 240.0,
+   "long_k": 210.0,
    "expiry": "2027-01-29",
    "dte_td": 32,
-   "credit": 5.23,
-   "credit_worst": 2.75,
+   "credit": 7.67,
+   "credit_worst": 5.25,
    "contracts": 1,
-   "premium_in": 522.5,
-   "margin": 1977.5,
-   "iv_used": 64.7,
-   "src": "鏈 mid（Futu OpenD）",
+   "premium_in": 767.5,
+   "margin": 2232.5,
+   "iv_used": 62.2,
+   "src": "鏈 mid（延遲價）",
    "delta": 0.28,
    "pt": "PT60"
   }
@@ -458,18 +459,18 @@
  "sat_candidates": [
   {
    "sym": "UI",
-   "spot": 726.98,
-   "short_k": 672.0,
-   "long_k": 605.0,
+   "spot": 722.91,
+   "short_k": 669.0,
+   "long_k": 602.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 17.55,
+   "credit": 17.69,
    "credit_worst": null,
    "credit_min": 6.7,
    "contracts": 1,
-   "premium_in": 1754.98,
-   "margin": 4945.02,
-   "iv_used": 69.8,
+   "premium_in": 1768.6,
+   "margin": 4931.4,
+   "iv_used": 69.9,
    "src": "BS(RV21×1.10)",
    "delta": 0.3,
    "pt": "PT50",
@@ -478,17 +479,17 @@
   },
   {
    "sym": "BLK",
-   "spot": 1057.27,
+   "spot": 1059.15,
    "short_k": 1020.0,
    "long_k": 920.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 13.65,
-   "credit_worst": 6.4,
+   "credit": 14.65,
+   "credit_worst": 8.0,
    "credit_min": 10.0,
    "contracts": 1,
-   "premium_in": 1365.0,
-   "margin": 8635.0,
+   "premium_in": 1465.0,
+   "margin": 8535.0,
    "iv_used": 30.3,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
@@ -498,17 +499,17 @@
   },
   {
    "sym": "APP",
-   "spot": 437.39,
-   "short_k": 400.0,
-   "long_k": 360.0,
+   "spot": 438.27,
+   "short_k": 405.0,
+   "long_k": 365.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 8.05,
-   "credit_worst": 5.5,
+   "credit": 8.95,
+   "credit_worst": 7.3,
    "credit_min": 4.0,
    "contracts": 1,
-   "premium_in": 805.0,
-   "margin": 3195.0,
+   "premium_in": 895.0,
+   "margin": 3105.0,
    "iv_used": 76.9,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
@@ -518,57 +519,37 @@
   },
   {
    "sym": "TMO",
-   "spot": 663.31,
+   "spot": 661.59,
    "short_k": 640.0,
    "long_k": 570.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 7.3,
-   "credit_worst": 3.6,
+   "credit": 7.85,
+   "credit_worst": 4.4,
    "credit_min": 7.0,
    "contracts": 1,
-   "premium_in": 730.0,
-   "margin": 6270.0,
-   "iv_used": 30.6,
+   "premium_in": 785.0,
+   "margin": 6215.0,
+   "iv_used": 30.7,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
    "pt": "PT50",
    "pool": "C96",
-   "rv21_pctl": 44.2
-  },
-  {
-   "sym": "TLN",
-   "spot": 374.46,
-   "short_k": 350.0,
-   "long_k": 315.0,
-   "expiry": "2027-01-08",
-   "dte_td": 17,
-   "credit": 7.15,
-   "credit_worst": 5.7,
-   "credit_min": 3.5,
-   "contracts": 1,
-   "premium_in": 715.0,
-   "margin": 2785.0,
-   "iv_used": 67.0,
-   "src": "鏈 mid（延遲價）",
-   "delta": 0.3,
-   "pt": "PT50",
-   "pool": "117",
-   "rv21_pctl": 62.3
+   "rv21_pctl": 45.4
   },
   {
    "sym": "PANW",
-   "spot": 440.37,
+   "spot": 440.35,
    "short_k": 405.0,
    "long_k": 365.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 7.08,
-   "credit_worst": 5.65,
+   "credit": 7.55,
+   "credit_worst": 6.25,
    "credit_min": 4.0,
    "contracts": 1,
-   "premium_in": 707.5,
-   "margin": 3292.5,
+   "premium_in": 755.0,
+   "margin": 3245.0,
    "iv_used": 84.1,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
@@ -577,19 +558,39 @@
    "rv21_pctl": 96.9
   },
   {
+   "sym": "TLN",
+   "spot": 375.77,
+   "short_k": 350.0,
+   "long_k": 315.0,
+   "expiry": "2027-01-08",
+   "dte_td": 17,
+   "credit": 7.4,
+   "credit_worst": 6.1,
+   "credit_min": 3.5,
+   "contracts": 1,
+   "premium_in": 740.0,
+   "margin": 2760.0,
+   "iv_used": 67.2,
+   "src": "鏈 mid（延遲價）",
+   "delta": 0.3,
+   "pt": "PT50",
+   "pool": "117",
+   "rv21_pctl": 62.7
+  },
+  {
    "sym": "ISRG",
-   "spot": 403.92,
+   "spot": 404.37,
    "short_k": 385.0,
    "long_k": 345.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 5.95,
+   "credit": 6.0,
    "credit_worst": 4.5,
    "credit_min": 4.0,
    "contracts": 1,
-   "premium_in": 595.0,
-   "margin": 3405.0,
-   "iv_used": 39.9,
+   "premium_in": 600.0,
+   "margin": 3400.0,
+   "iv_used": 39.8,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
    "pt": "PT50",
@@ -597,8 +598,28 @@
    "rv21_pctl": 69.6
   },
   {
+   "sym": "AVGO",
+   "spot": 353.06,
+   "short_k": 325.0,
+   "long_k": 290.0,
+   "expiry": "2027-01-08",
+   "dte_td": 17,
+   "credit": 5.54,
+   "credit_worst": 4.51,
+   "credit_min": 3.5,
+   "contracts": 1,
+   "premium_in": 554.0,
+   "margin": 2946.0,
+   "iv_used": 81.9,
+   "src": "鏈 mid（延遲價）",
+   "delta": 0.3,
+   "pt": "PT50",
+   "pool": "C96+117",
+   "rv21_pctl": 88.1
+  },
+  {
    "sym": "MA",
-   "spot": 641.03,
+   "spot": 640.92,
    "short_k": 620.0,
    "long_k": 555.0,
    "expiry": "2027-01-08",
@@ -614,41 +635,21 @@
    "delta": 0.3,
    "pt": "PT50",
    "pool": "C96",
-   "rv21_pctl": 57.1
-  },
-  {
-   "sym": "AVGO",
-   "spot": 352.72,
-   "short_k": 325.0,
-   "long_k": 290.0,
-   "expiry": "2027-01-08",
-   "dte_td": 17,
-   "credit": 5.27,
-   "credit_worst": 4.2,
-   "credit_min": 3.5,
-   "contracts": 1,
-   "premium_in": 527.5,
-   "margin": 2972.5,
-   "iv_used": 81.9,
-   "src": "鏈 mid（延遲價）",
-   "delta": 0.3,
-   "pt": "PT50",
-   "pool": "C96+117",
-   "rv21_pctl": 88.1
+   "rv21_pctl": 57.3
   },
   {
    "sym": "TSLA",
-   "spot": 366.07,
+   "spot": 365.98,
    "short_k": 335.0,
    "long_k": 300.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 4.81,
-   "credit_worst": 4.6,
+   "credit": 4.8,
+   "credit_worst": 4.56,
    "credit_min": 3.5,
    "contracts": 1,
-   "premium_in": 481.0,
-   "margin": 3019.0,
+   "premium_in": 480.0,
+   "margin": 3020.0,
    "iv_used": 78.6,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
@@ -658,7 +659,7 @@
   },
   {
    "sym": "GE",
-   "spot": 330.22,
+   "spot": 329.54,
    "short_k": 315.0,
    "long_k": 285.0,
    "expiry": "2027-01-08",
@@ -669,36 +670,36 @@
    "contracts": 1,
    "premium_in": 430.5,
    "margin": 2569.5,
-   "iv_used": 38.2,
+   "iv_used": 38.4,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
    "pt": "PT50",
    "pool": "C96",
-   "rv21_pctl": 73.3
+   "rv21_pctl": 73.5
   },
   {
    "sym": "BRK-B",
-   "spot": 552.68,
+   "spot": 552.81,
    "short_k": 540.0,
    "long_k": 490.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 4.17,
+   "credit": 4.29,
    "credit_worst": 3.55,
    "credit_min": 5.0,
    "contracts": 1,
-   "premium_in": 417.0,
-   "margin": 4583.0,
+   "premium_in": 429.5,
+   "margin": 4570.5,
    "iv_used": 14.8,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
    "pt": "PT50",
    "pool": "C96",
-   "rv21_pctl": 39.6
+   "rv21_pctl": 39.4
   },
   {
    "sym": "V",
-   "spot": 418.23,
+   "spot": 418.06,
    "short_k": 405.0,
    "long_k": 365.0,
    "expiry": "2027-01-08",
@@ -709,46 +710,26 @@
    "contracts": 1,
    "premium_in": 414.0,
    "margin": 3586.0,
-   "iv_used": 25.8,
+   "iv_used": 25.9,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
    "pt": "PT50",
    "pool": "C96",
-   "rv21_pctl": 69.4
-  },
-  {
-   "sym": "OKTA",
-   "spot": 206.82,
-   "short_k": 185.0,
-   "long_k": 165.0,
-   "expiry": "2027-01-08",
-   "dte_td": 17,
-   "credit": 3.66,
-   "credit_worst": 2.1,
-   "credit_min": 2.0,
-   "contracts": 1,
-   "premium_in": 365.5,
-   "margin": 1634.5,
-   "iv_used": 102.6,
-   "src": "鏈 mid（延遲價）",
-   "delta": 0.3,
-   "pt": "PT50",
-   "pool": "117",
-   "rv21_pctl": 91.2
+   "rv21_pctl": 69.6
   },
   {
    "sym": "ZS",
-   "spot": 258.76,
+   "spot": 258.73,
    "short_k": 235.0,
    "long_k": 210.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 3.66,
-   "credit_worst": 0.9,
+   "credit": 3.98,
+   "credit_worst": 1.15,
    "credit_min": 2.5,
    "contracts": 1,
-   "premium_in": 365.5,
-   "margin": 2134.5,
+   "premium_in": 398.0,
+   "margin": 2102.0,
    "iv_used": 105.9,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
@@ -757,19 +738,39 @@
    "rv21_pctl": 95.4
   },
   {
+   "sym": "OKTA",
+   "spot": 207.03,
+   "short_k": 185.0,
+   "long_k": 170.0,
+   "expiry": "2027-01-08",
+   "dte_td": 17,
+   "credit": 3.63,
+   "credit_worst": 2.55,
+   "credit_min": 1.5,
+   "contracts": 2,
+   "premium_in": 727.0,
+   "margin": 2273.0,
+   "iv_used": 102.6,
+   "src": "鏈 mid（延遲價）",
+   "delta": 0.3,
+   "pt": "PT50",
+   "pool": "117",
+   "rv21_pctl": 91.2
+  },
+  {
    "sym": "HD",
-   "spot": 331.54,
+   "spot": 331.42,
    "short_k": 320.0,
    "long_k": 290.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 3.47,
+   "credit": 3.54,
    "credit_worst": 2.75,
    "credit_min": 3.0,
    "contracts": 1,
-   "premium_in": 346.5,
-   "margin": 2653.5,
-   "iv_used": 24.2,
+   "premium_in": 354.0,
+   "margin": 2646.0,
+   "iv_used": 24.3,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
    "pt": "PT50",
@@ -778,17 +779,17 @@
   },
   {
    "sym": "AMZN",
-   "spot": 253.43,
+   "spot": 252.78,
    "short_k": 240.0,
    "long_k": 215.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 3.36,
-   "credit_worst": 3.14,
+   "credit": 3.33,
+   "credit_worst": 3.13,
    "credit_min": 2.5,
    "contracts": 1,
-   "premium_in": 336.0,
-   "margin": 2164.0,
+   "premium_in": 332.5,
+   "margin": 2167.5,
    "iv_used": 42.6,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
@@ -798,77 +799,57 @@
   },
   {
    "sym": "IBM",
-   "spot": 264.73,
+   "spot": 264.25,
    "short_k": 250.0,
    "long_k": 225.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 3.27,
-   "credit_worst": 3.02,
+   "credit": 3.29,
+   "credit_worst": 3.01,
    "credit_min": 2.5,
    "contracts": 1,
-   "premium_in": 326.5,
-   "margin": 2173.5,
-   "iv_used": 54.7,
+   "premium_in": 328.5,
+   "margin": 2171.5,
+   "iv_used": 54.8,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
    "pt": "PT50",
    "pool": "117",
-   "rv21_pctl": 85.6
+   "rv21_pctl": 85.8
   },
   {
-   "sym": "CDNS",
-   "spot": 307.59,
-   "short_k": 285.0,
-   "long_k": 255.0,
+   "sym": "ABNB",
+   "spot": 181.32,
+   "short_k": 175.0,
+   "long_k": 155.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
    "credit": 3.25,
-   "credit_worst": -0.1,
-   "credit_min": 3.0,
+   "credit_worst": 2.93,
+   "credit_min": 2.0,
    "contracts": 1,
-   "premium_in": 325.0,
-   "margin": 2675.0,
-   "iv_used": 61.2,
+   "premium_in": 325.5,
+   "margin": 1674.5,
+   "iv_used": 39.1,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
    "pt": "PT50",
    "pool": "117",
-   "rv21_pctl": 89.2
-  },
-  {
-   "sym": "ABBV",
-   "spot": 280.2,
-   "short_k": 270.0,
-   "long_k": 240.0,
-   "expiry": "2027-01-08",
-   "dte_td": 17,
-   "credit": 3.2,
-   "credit_worst": 2.77,
-   "credit_min": 3.0,
-   "contracts": 1,
-   "premium_in": 319.5,
-   "margin": 2680.5,
-   "iv_used": 25.6,
-   "src": "鏈 mid（延遲價）",
-   "delta": 0.3,
-   "pt": "PT50",
-   "pool": "C96",
-   "rv21_pctl": 39.8
+   "rv21_pctl": 56.2
   },
   {
    "sym": "FTNT",
-   "spot": 172.88,
+   "spot": 172.57,
    "short_k": 160.0,
    "long_k": 140.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 3.06,
-   "credit_worst": 2.24,
+   "credit": 3.24,
+   "credit_worst": 2.44,
    "credit_min": 2.0,
    "contracts": 1,
-   "premium_in": 306.5,
-   "margin": 1693.5,
+   "premium_in": 324.0,
+   "margin": 1676.0,
    "iv_used": 80.5,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
@@ -877,8 +858,48 @@
    "rv21_pctl": 90.6
   },
   {
+   "sym": "ABBV",
+   "spot": 280.13,
+   "short_k": 270.0,
+   "long_k": 240.0,
+   "expiry": "2027-01-08",
+   "dte_td": 17,
+   "credit": 3.15,
+   "credit_worst": 2.77,
+   "credit_min": 3.0,
+   "contracts": 1,
+   "premium_in": 314.5,
+   "margin": 2685.5,
+   "iv_used": 25.6,
+   "src": "鏈 mid（延遲價）",
+   "delta": 0.3,
+   "pt": "PT50",
+   "pool": "C96",
+   "rv21_pctl": 40.0
+  },
+  {
+   "sym": "CDNS",
+   "spot": 306.43,
+   "short_k": 285.0,
+   "long_k": 255.0,
+   "expiry": "2027-01-08",
+   "dte_td": 17,
+   "credit": 3.15,
+   "credit_worst": -0.3,
+   "credit_min": 3.0,
+   "contracts": 1,
+   "premium_in": 315.0,
+   "margin": 2685.0,
+   "iv_used": 61.2,
+   "src": "鏈 mid（延遲價）",
+   "delta": 0.3,
+   "pt": "PT50",
+   "pool": "117",
+   "rv21_pctl": 89.0
+  },
+  {
    "sym": "SHOP",
-   "spot": 168.68,
+   "spot": 168.23,
    "short_k": 155.0,
    "long_k": 140.0,
    "expiry": "2027-01-08",
@@ -889,7 +910,7 @@
    "contracts": 2,
    "premium_in": 553.0,
    "margin": 2447.0,
-   "iv_used": 75.4,
+   "iv_used": 75.3,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
    "pt": "PT50",
@@ -898,17 +919,17 @@
   },
   {
    "sym": "PLTR",
-   "spot": 178.8,
+   "spot": 178.88,
    "short_k": 165.0,
    "long_k": 150.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 2.47,
-   "credit_worst": 2.02,
+   "credit": 2.59,
+   "credit_worst": 2.06,
    "credit_min": 1.5,
    "contracts": 1,
-   "premium_in": 247.0,
-   "margin": 1253.0,
+   "premium_in": 258.5,
+   "margin": 1241.5,
    "iv_used": 70.1,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
@@ -917,18 +938,38 @@
    "rv21_pctl": 67.5
   },
   {
-   "sym": "DUOL",
-   "spot": 161.99,
-   "short_k": 150.0,
-   "long_k": 136.0,
+   "sym": "LOW",
+   "spot": 218.8,
+   "short_k": 210.0,
+   "long_k": 190.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 2.35,
-   "credit_worst": -0.2,
+   "credit": 2.43,
+   "credit_worst": 1.9,
+   "credit_min": 2.0,
+   "contracts": 1,
+   "premium_in": 242.5,
+   "margin": 1757.5,
+   "iv_used": 29.2,
+   "src": "鏈 mid（延遲價）",
+   "delta": 0.3,
+   "pt": "PT50",
+   "pool": "C96",
+   "rv21_pctl": 52.5
+  },
+  {
+   "sym": "DUOL",
+   "spot": 161.35,
+   "short_k": 150.0,
+   "long_k": 135.0,
+   "expiry": "2027-01-08",
+   "dte_td": 17,
+   "credit": 2.22,
+   "credit_worst": -0.1,
    "credit_min": 1.5,
-   "contracts": 2,
-   "premium_in": 470.0,
-   "margin": 2330.0,
+   "contracts": 1,
+   "premium_in": 222.5,
+   "margin": 1277.5,
    "iv_used": 62.5,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
@@ -937,38 +978,38 @@
    "rv21_pctl": 42.7
   },
   {
-   "sym": "LOW",
-   "spot": 219.03,
-   "short_k": 210.0,
-   "long_k": 190.0,
+   "sym": "RTX",
+   "spot": 200.94,
+   "short_k": 195.0,
+   "long_k": 180.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 2.3,
-   "credit_worst": 1.9,
-   "credit_min": 2.0,
+   "credit": 2.09,
+   "credit_worst": 1.63,
+   "credit_min": 1.5,
    "contracts": 1,
-   "premium_in": 230.0,
-   "margin": 1770.0,
-   "iv_used": 29.1,
+   "premium_in": 209.0,
+   "margin": 1291.0,
+   "iv_used": 22.5,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
    "pt": "PT50",
    "pool": "C96",
-   "rv21_pctl": 52.5
+   "rv21_pctl": 25.4
   },
   {
    "sym": "MCD",
-   "spot": 284.17,
+   "spot": 284.12,
    "short_k": 275.0,
    "long_k": 250.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 2.03,
-   "credit_worst": 1.49,
+   "credit": 2.08,
+   "credit_worst": 1.56,
    "credit_min": 2.5,
    "contracts": 1,
-   "premium_in": 202.5,
-   "margin": 2297.5,
+   "premium_in": 207.5,
+   "margin": 2292.5,
    "iv_used": 19.9,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
@@ -977,58 +1018,38 @@
    "rv21_pctl": 47.5
   },
   {
-   "sym": "ABNB",
-   "spot": 180.65,
-   "short_k": 170.0,
-   "long_k": 155.0,
-   "expiry": "2027-01-08",
-   "dte_td": 17,
-   "credit": 2.01,
-   "credit_worst": 1.67,
-   "credit_min": 1.5,
-   "contracts": 1,
-   "premium_in": 201.0,
-   "margin": 1299.0,
-   "iv_used": 39.5,
-   "src": "鏈 mid（延遲價）",
-   "delta": 0.3,
-   "pt": "PT50",
-   "pool": "117",
-   "rv21_pctl": 58.1
-  },
-  {
    "sym": "CSCO",
-   "spot": 119.16,
-   "short_k": 112.0,
-   "long_k": 101.0,
+   "spot": 118.99,
+   "short_k": 111.0,
+   "long_k": 100.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 1.64,
-   "credit_worst": 1.14,
+   "credit": 1.55,
+   "credit_worst": 1.06,
    "credit_min": 1.5,
    "contracts": 2,
-   "premium_in": 328.0,
-   "margin": 1872.0,
+   "premium_in": 310.0,
+   "margin": 1890.0,
    "iv_used": 54.6,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
    "pt": "PT50",
    "pool": "117",
-   "rv21_pctl": 88.1
+   "rv21_pctl": 88.3
   },
   {
    "sym": "PEP",
-   "spot": 137.4,
+   "spot": 137.61,
    "short_k": 133.0,
    "long_k": 120.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 1.6,
-   "credit_worst": 1.37,
+   "credit": 1.52,
+   "credit_worst": 1.21,
    "credit_min": 1.5,
    "contracts": 2,
-   "premium_in": 321.0,
-   "margin": 2279.0,
+   "premium_in": 304.0,
+   "margin": 2296.0,
    "iv_used": 24.9,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
@@ -1038,27 +1059,27 @@
   },
   {
    "sym": "DIS",
-   "spot": 130.87,
+   "spot": 130.7,
    "short_k": 126.0,
    "long_k": 113.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 1.42,
-   "credit_worst": 1.16,
+   "credit": 1.43,
+   "credit_worst": 1.18,
    "credit_min": 1.5,
    "contracts": 2,
-   "premium_in": 284.0,
-   "margin": 2316.0,
-   "iv_used": 28.3,
+   "premium_in": 286.0,
+   "margin": 2314.0,
+   "iv_used": 28.4,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
    "pt": "PT50",
    "pool": "C96",
-   "rv21_pctl": 59.2
+   "rv21_pctl": 59.4
   },
   {
    "sym": "RBLX",
-   "spot": 71.43,
+   "spot": 71.26,
    "short_k": 65.0,
    "long_k": 58.0,
    "expiry": "2027-01-08",
@@ -1067,8 +1088,8 @@
    "credit_worst": 0.39,
    "credit_min": 1.5,
    "contracts": 4,
-   "premium_in": 388.0,
-   "margin": 2412.0,
+   "premium_in": 390.0,
+   "margin": 2410.0,
    "iv_used": 74.1,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
@@ -1078,58 +1099,58 @@
   },
   {
    "sym": "KO",
-   "spot": 93.29,
+   "spot": 93.43,
    "short_k": 91.0,
    "long_k": 80.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 0.94,
-   "credit_worst": 0.81,
+   "credit": 0.9,
+   "credit_worst": 0.77,
    "credit_min": 1.5,
    "contracts": 2,
-   "premium_in": 188.0,
-   "margin": 2012.0,
+   "premium_in": 179.0,
+   "margin": 2021.0,
    "iv_used": 18.1,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
    "pt": "PT50",
    "pool": "C96",
-   "rv21_pctl": 40.8
+   "rv21_pctl": 41.0
   },
   {
    "sym": "CMCSA",
-   "spot": 25.77,
+   "spot": 25.8,
    "short_k": 24.0,
    "long_k": 22.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 0.24,
-   "credit_worst": 0.18,
+   "credit": 0.25,
+   "credit_worst": 0.19,
    "credit_min": 1.5,
-   "contracts": 13,
-   "premium_in": 312.0,
-   "margin": 2288.0,
+   "contracts": 14,
+   "premium_in": 350.0,
+   "margin": 2450.0,
    "iv_used": 42.3,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
    "pt": "PT50",
    "pool": "C96",
-   "rv21_pctl": 83.3
+   "rv21_pctl": 83.1
   },
   {
    "sym": "TJX",
-   "spot": 135.04,
+   "spot": 135.27,
    "short_k": 130.0,
    "long_k": 105.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
    "credit": null,
-   "credit_worst": 0.25,
+   "credit_worst": 0.35,
    "credit_min": 2.5,
    "contracts": 1,
    "premium_in": null,
    "margin": null,
-   "iv_used": 44.1,
+   "iv_used": 43.9,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
    "pt": "PT50",
@@ -1138,7 +1159,7 @@
   },
   {
    "sym": "WMT",
-   "spot": 120.53,
+   "spot": 120.65,
    "short_k": 117.0,
    "long_k": 105.0,
    "expiry": "2027-01-08",
@@ -1149,16 +1170,16 @@
    "contracts": 2,
    "premium_in": 239.0,
    "margin": 2161.0,
-   "iv_used": 20.3,
+   "iv_used": 20.2,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
    "pt": "PT50",
    "pool": "C96",
-   "rv21_pctl": 26.2
+   "rv21_pctl": 26.0
   },
   {
    "sym": "HON",
-   "spot": 218.98,
+   "spot": 218.95,
    "short_k": 205.0,
    "long_k": 195.0,
    "expiry": "2027-01-08",
@@ -1178,7 +1199,7 @@
   },
   {
    "sym": "U",
-   "spot": 48.35,
+   "spot": 48.6,
    "short_k": 45.0,
    "long_k": 41.0,
    "expiry": "2027-01-08",
@@ -1189,26 +1210,26 @@
    "contracts": 7,
    "premium_in": 483.0,
    "margin": 2317.0,
-   "iv_used": 60.5,
+   "iv_used": 60.2,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
    "pt": "PT50",
    "pool": "117",
-   "rv21_pctl": 30.8
+   "rv21_pctl": 30.6
   },
   {
    "sym": "S",
-   "spot": 31.26,
+   "spot": 31.21,
    "short_k": 28.0,
    "long_k": 25.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
-   "credit": 0.4,
+   "credit": 0.43,
    "credit_worst": 0.2,
    "credit_min": 1.5,
    "contracts": 9,
-   "premium_in": 360.0,
-   "margin": 2340.0,
+   "premium_in": 382.5,
+   "margin": 2317.5,
    "iv_used": 93.8,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
@@ -1218,13 +1239,13 @@
   },
   {
    "sym": "ABT",
-   "spot": 103.36,
+   "spot": 103.41,
    "short_k": 99.0,
    "long_k": 94.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
    "credit": 0.01,
-   "credit_worst": -1.75,
+   "credit_worst": -1.7,
    "credit_min": 1.5,
    "contracts": 4,
    "premium_in": 4.0,
@@ -1238,7 +1259,7 @@
   },
   {
    "sym": "MO",
-   "spot": 73.69,
+   "spot": 74.05,
    "short_k": 71.0,
    "long_k": 66.0,
    "expiry": "2027-01-08",
@@ -1249,16 +1270,16 @@
    "contracts": 4,
    "premium_in": 4.0,
    "margin": 1996.0,
-   "iv_used": 27.3,
+   "iv_used": 26.7,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
    "pt": "PT50",
    "pool": "C96",
-   "rv21_pctl": 68.3
+   "rv21_pctl": 65.2
   },
   {
    "sym": "MOD",
-   "spot": 253.66,
+   "spot": 253.58,
    "short_k": 250.0,
    "long_k": 250.0,
    "expiry": "2027-01-08",
@@ -1278,18 +1299,18 @@
   },
   {
    "sym": "MPWR",
-   "spot": 1301.19,
+   "spot": 1302.69,
    "short_k": 1200.0,
    "long_k": 1200.0,
    "expiry": "2027-01-08",
    "dte_td": 17,
    "credit": 0.01,
-   "credit_worst": -12.5,
+   "credit_worst": -14.0,
    "credit_min": 1.5,
    "contracts": 1,
    "premium_in": 1.0,
    "margin": -1.0,
-   "iv_used": 117.9,
+   "iv_used": 118.0,
    "src": "鏈 mid（延遲價）",
    "delta": 0.3,
    "pt": "PT50",
@@ -1325,25 +1346,25 @@
    "sym": "ORCL",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -23.6%"
+   "note": "mom63 -23.7%"
   },
   {
    "sym": "CRM",
    "pool": "C96+117",
    "reason": "mom",
-   "note": "mom63 -36.1%"
+   "note": "mom63 -36.2%"
   },
   {
    "sym": "ADBE",
    "pool": "C96+117",
    "reason": "mom",
-   "note": "mom63 -20.5%"
+   "note": "mom63 -20.6%"
   },
   {
    "sym": "AMD",
    "pool": "C96+117",
    "reason": "mom",
-   "note": "mom63 -18.3%"
+   "note": "mom63 -18.2%"
   },
   {
    "sym": "GOOGL",
@@ -1355,19 +1376,19 @@
    "sym": "META",
    "pool": "C96+117",
    "reason": "mom",
-   "note": "mom63 -1.2%"
+   "note": "mom63 -1.3%"
   },
   {
    "sym": "NFLX",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -23.6%"
+   "note": "mom63 -23.3%"
   },
   {
    "sym": "T",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -14.0%"
+   "note": "mom63 -13.9%"
   },
   {
    "sym": "VZ",
@@ -1379,31 +1400,31 @@
    "sym": "TMUS",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -11.5%"
+   "note": "mom63 -11.4%"
   },
   {
    "sym": "BKNG",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -14.5%"
+   "note": "mom63 -14.2%"
   },
   {
    "sym": "NKE",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -5.9%"
+   "note": "mom63 -6.0%"
   },
   {
    "sym": "JPM",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -16.3%"
+   "note": "mom63 -16.5%"
   },
   {
    "sym": "GS",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -17.5%"
+   "note": "mom63 -17.6%"
   },
   {
    "sym": "MS",
@@ -1415,13 +1436,13 @@
    "sym": "AXP",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -6.7%"
+   "note": "mom63 -6.9%"
   },
   {
    "sym": "UNH",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -10.1%"
+   "note": "mom63 -9.8%"
   },
   {
    "sym": "LLY",
@@ -1433,19 +1454,13 @@
    "sym": "JNJ",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -4.4%"
+   "note": "mom63 -4.2%"
   },
   {
    "sym": "MRK",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -6.3%"
-  },
-  {
-   "sym": "RTX",
-   "pool": "C96",
-   "reason": "iv_death",
-   "note": "rv21分位 22"
+   "note": "mom63 -6.2%"
   },
   {
    "sym": "CAT",
@@ -1463,19 +1478,19 @@
    "sym": "BA",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -25.8%"
+   "note": "mom63 -25.7%"
   },
   {
    "sym": "ETN",
    "pool": "C96+117",
    "reason": "mom",
-   "note": "mom63 -22.7%"
+   "note": "mom63 -22.8%"
   },
   {
    "sym": "UNP",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -0.3%"
+   "note": "mom63 -0.4%"
   },
   {
    "sym": "NEE",
@@ -1499,7 +1514,7 @@
    "sym": "D",
    "pool": "C96+117",
    "reason": "mom",
-   "note": "mom63 -0.3%"
+   "note": "mom63 -0.4%"
   },
   {
    "sym": "CEG",
@@ -1523,7 +1538,7 @@
    "sym": "SRE",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -4.4%"
+   "note": "mom63 -4.5%"
   },
   {
    "sym": "XOM",
@@ -1547,31 +1562,31 @@
    "sym": "WMB",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -2.9%"
+   "note": "mom63 -2.7%"
   },
   {
    "sym": "EOG",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -5.7%"
+   "note": "mom63 -5.9%"
   },
   {
    "sym": "OKE",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -6.4%"
+   "note": "mom63 -6.3%"
   },
   {
    "sym": "SLB",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -19.8%"
+   "note": "mom63 -20.1%"
   },
   {
    "sym": "PSX",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -13.6%"
+   "note": "mom63 -13.8%"
   },
   {
    "sym": "LIN",
@@ -1601,19 +1616,19 @@
    "sym": "FCX",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -30.5%"
+   "note": "mom63 -30.7%"
   },
   {
    "sym": "NEM",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -14.7%"
+   "note": "mom63 -14.8%"
   },
   {
    "sym": "NUE",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -7.4%"
+   "note": "mom63 -7.3%"
   },
   {
    "sym": "VMC",
@@ -1625,7 +1640,7 @@
    "sym": "PLD",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -4.4%"
+   "note": "mom63 -4.5%"
   },
   {
    "sym": "AMT",
@@ -1637,7 +1652,7 @@
    "sym": "EQIX",
    "pool": "C96+117",
    "reason": "mom",
-   "note": "mom63 -0.7%"
+   "note": "mom63 -0.3%"
   },
   {
    "sym": "SPG",
@@ -1667,13 +1682,13 @@
    "sym": "DLR",
    "pool": "C96+117",
    "reason": "mom",
-   "note": "mom63 -9.0%"
+   "note": "mom63 -8.7%"
   },
   {
    "sym": "COST",
    "pool": "C96",
    "reason": "iv_death",
-   "note": "rv21分位 11"
+   "note": "rv21分位 10"
   },
   {
    "sym": "PG",
@@ -1685,19 +1700,19 @@
    "sym": "PM",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -5.9%"
+   "note": "mom63 -5.7%"
   },
   {
    "sym": "MDLZ",
    "pool": "C96",
    "reason": "iv_death",
-   "note": "rv21分位 11"
+   "note": "rv21分位 12"
   },
   {
    "sym": "TSM",
    "pool": "C96+117",
    "reason": "mom",
-   "note": "mom63 -23.9%"
+   "note": "mom63 -23.7%"
   },
   {
    "sym": "ASML",
@@ -1715,7 +1730,7 @@
    "sym": "NOW",
    "pool": "C96+117",
    "reason": "mom",
-   "note": "mom63 -44.4%"
+   "note": "mom63 -44.6%"
   },
   {
    "sym": "INTU",
@@ -1727,25 +1742,25 @@
    "sym": "WDAY",
    "pool": "C96+117",
    "reason": "mom",
-   "note": "mom63 -14.4%"
+   "note": "mom63 -14.5%"
   },
   {
    "sym": "ENPH",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -43.8%"
+   "note": "mom63 -43.7%"
   },
   {
    "sym": "FSLR",
    "pool": "C96",
    "reason": "mom",
-   "note": "mom63 -26.5%"
+   "note": "mom63 -26.4%"
   },
   {
    "sym": "AAOI",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -67.0%"
+   "note": "mom63 -67.1%"
   },
   {
    "sym": "ADI",
@@ -1757,25 +1772,25 @@
    "sym": "ALAB",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -29.1%"
+   "note": "mom63 -29.9%"
   },
   {
    "sym": "AMAT",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -29.8%"
+   "note": "mom63 -29.9%"
   },
   {
    "sym": "AMBA",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -49.9%"
+   "note": "mom63 -50.0%"
   },
   {
    "sym": "AMKR",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -36.5%"
+   "note": "mom63 -36.4%"
   },
   {
    "sym": "ANET",
@@ -1793,7 +1808,7 @@
    "sym": "APLD",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -56.8%"
+   "note": "mom63 -56.7%"
   },
   {
    "sym": "BBAI",
@@ -1805,13 +1820,13 @@
    "sym": "BE",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -33.9%"
+   "note": "mom63 -33.8%"
   },
   {
    "sym": "CCJ",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -29.1%"
+   "note": "mom63 -29.0%"
   },
   {
    "sym": "CHKP",
@@ -1823,31 +1838,31 @@
    "sym": "CIEN",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -25.8%"
+   "note": "mom63 -26.2%"
   },
   {
    "sym": "CIFR",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -62.6%"
+   "note": "mom63 -62.5%"
   },
   {
    "sym": "COHR",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -13.8%"
+   "note": "mom63 -14.0%"
   },
   {
    "sym": "CORZ",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -39.8%"
+   "note": "mom63 -39.5%"
   },
   {
    "sym": "CRDO",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -46.7%"
+   "note": "mom63 -46.8%"
   },
   {
    "sym": "CRWD",
@@ -1859,13 +1874,13 @@
    "sym": "DASH",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -14.1%"
+   "note": "mom63 -14.4%"
   },
   {
    "sym": "DDOG",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -18.7%"
+   "note": "mom63 -18.9%"
   },
   {
    "sym": "DELL",
@@ -1883,43 +1898,43 @@
    "sym": "ETR",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -1.7%"
+   "note": "mom63 -1.6%"
   },
   {
    "sym": "FFIV",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -4.3%"
+   "note": "mom63 -4.2%"
   },
   {
    "sym": "FN",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -15.7%"
+   "note": "mom63 -15.9%"
   },
   {
    "sym": "GEN",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -0.5%"
+   "note": "mom63 -0.4%"
   },
   {
    "sym": "GEV",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -22.6%"
+   "note": "mom63 -22.7%"
   },
   {
    "sym": "GFS",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -15.8%"
+   "note": "mom63 -15.7%"
   },
   {
    "sym": "GLW",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -31.1%"
+   "note": "mom63 -31.2%"
   },
   {
    "sym": "HPE",
@@ -1931,25 +1946,25 @@
    "sym": "HUBB",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -5.2%"
+   "note": "mom63 -5.3%"
   },
   {
    "sym": "INTC",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -48.8%"
+   "note": "mom63 -48.7%"
   },
   {
    "sym": "IONQ",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -19.6%"
+   "note": "mom63 -19.3%"
   },
   {
    "sym": "IRM",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -6.9%"
+   "note": "mom63 -6.4%"
   },
   {
    "sym": "KLAC",
@@ -1961,13 +1976,13 @@
    "sym": "LEU",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -49.4%"
+   "note": "mom63 -49.3%"
   },
   {
    "sym": "LITE",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -35.8%"
+   "note": "mom63 -35.9%"
   },
   {
    "sym": "LRCX",
@@ -1979,7 +1994,7 @@
    "sym": "MBLY",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -41.8%"
+   "note": "mom63 -41.9%"
   },
   {
    "sym": "MELI",
@@ -1991,55 +2006,55 @@
    "sym": "MRVL",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -34.0%"
+   "note": "mom63 -34.2%"
   },
   {
    "sym": "MU",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -17.6%"
+   "note": "mom63 -17.7%"
   },
   {
    "sym": "NBIS",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -58.9%"
+   "note": "mom63 -58.8%"
   },
   {
    "sym": "NET",
    "pool": "117",
    "reason": "gap",
-   "note": "chg1d 10.2%"
+   "note": "chg1d 10.8%"
   },
   {
    "sym": "NTGR",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -9.5%"
+   "note": "mom63 -9.7%"
   },
   {
    "sym": "NVT",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -25.2%"
+   "note": "mom63 -25.3%"
   },
   {
    "sym": "ONTO",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -31.5%"
+   "note": "mom63 -31.6%"
   },
   {
    "sym": "PONY",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -56.8%"
+   "note": "mom63 -56.9%"
   },
   {
    "sym": "POWL",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -16.8%"
+   "note": "mom63 -17.1%"
   },
   {
    "sym": "PWR",
@@ -2051,7 +2066,7 @@
    "sym": "QCOM",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -20.0%"
+   "note": "mom63 -19.9%"
   },
   {
    "sym": "QLYS",
@@ -2081,19 +2096,19 @@
    "sym": "SNOW",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -14.5%"
+   "note": "mom63 -14.7%"
   },
   {
    "sym": "SOUN",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -59.8%"
+   "note": "mom63 -59.9%"
   },
   {
    "sym": "SPCX",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -1.8%"
+   "note": "mom63 -1.9%"
   },
   {
    "sym": "STM",
@@ -2105,7 +2120,7 @@
    "sym": "STX",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -32.9%"
+   "note": "mom63 -32.6%"
   },
   {
    "sym": "TEL",
@@ -2129,7 +2144,7 @@
    "sym": "TER",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -34.8%"
+   "note": "mom63 -34.9%"
   },
   {
    "sym": "TSEM",
@@ -2141,7 +2156,7 @@
    "sym": "TTD",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -0.2%"
+   "note": "mom63 -0.1%"
   },
   {
    "sym": "UCTT",
@@ -2159,19 +2174,19 @@
    "sym": "VICR",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -31.2%"
+   "note": "mom63 -31.3%"
   },
   {
    "sym": "VRT",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -29.0%"
+   "note": "mom63 -29.1%"
   },
   {
    "sym": "VST",
    "pool": "117",
    "reason": "mom",
-   "note": "mom63 -7.2%"
+   "note": "mom63 -7.0%"
   },
   {
    "sym": "WDC",
@@ -2191,10 +2206,10 @@
  "c96_screen": [
   {
    "sym": "DIS",
-   "mom63": 22.3,
-   "close": 130.87,
+   "mom63": 22.2,
+   "close": 130.7,
    "rv21_pctl": 59.0,
-   "chg1d": -1.01,
+   "chg1d": -1.15,
    "iv": "全",
    "gap": "ok",
    "earn": "ok",
@@ -2202,10 +2217,10 @@
   },
   {
    "sym": "LLY",
-   "mom63": 18.1,
-   "close": 1343.42,
+   "mom63": 18.0,
+   "close": 1342.76,
    "rv21_pctl": 11.0,
-   "chg1d": -1.46,
+   "chg1d": -1.51,
    "iv": "死亡區",
    "gap": "ok",
    "earn": "ok",
@@ -2213,10 +2228,10 @@
   },
   {
    "sym": "PG",
-   "mom63": 16.7,
-   "close": 171.62,
+   "mom63": 16.8,
+   "close": 171.71,
    "rv21_pctl": 13.0,
-   "chg1d": -0.64,
+   "chg1d": -0.59,
    "iv": "死亡區",
    "gap": "ok",
    "earn": "ok",
@@ -2225,9 +2240,9 @@
   {
    "sym": "MCD",
    "mom63": 14.3,
-   "close": 284.17,
+   "close": 284.12,
    "rv21_pctl": 48.0,
-   "chg1d": -1.17,
+   "chg1d": -1.18,
    "iv": "半",
    "gap": "ok",
    "earn": "ok",
@@ -2235,10 +2250,10 @@
   },
   {
    "sym": "VMC",
-   "mom63": 14.1,
-   "close": 278.67,
+   "mom63": 13.9,
+   "close": 278.16,
    "rv21_pctl": 87.0,
-   "chg1d": -1.4,
+   "chg1d": -1.57,
    "iv": "全",
    "gap": "ok",
    "earn": "ok",
@@ -2247,9 +2262,9 @@
   {
    "sym": "COST",
    "mom63": 13.7,
-   "close": 1015.82,
-   "rv21_pctl": 11.0,
-   "chg1d": -2.0,
+   "close": 1016.18,
+   "rv21_pctl": 10.0,
+   "chg1d": -1.97,
    "iv": "死亡區",
    "gap": "ok",
    "earn": "ok",
@@ -2258,9 +2273,9 @@
   {
    "sym": "MA",
    "mom63": 12.9,
-   "close": 641.03,
+   "close": 640.92,
    "rv21_pctl": 57.0,
-   "chg1d": -2.38,
+   "chg1d": -2.4,
    "iv": "全",
    "gap": "ok",
    "earn": "ok",
@@ -2268,10 +2283,10 @@
   },
   {
    "sym": "LOW",
-   "mom63": 12.8,
-   "close": 219.03,
+   "mom63": 12.7,
+   "close": 218.8,
    "rv21_pctl": 52.0,
-   "chg1d": -2.68,
+   "chg1d": -2.79,
    "iv": "全",
    "gap": "ok",
    "earn": "ok",
@@ -2279,30 +2294,30 @@
   },
   {
    "sym": "V",
-   "mom63": 12.8,
-   "close": 418.23,
-   "rv21_pctl": 69.0,
-   "chg1d": -2.44,
+   "mom63": 12.7,
+   "close": 418.06,
+   "rv21_pctl": 70.0,
+   "chg1d": -2.48,
    "iv": "全",
    "gap": "ok",
    "earn": "?"
   },
   {
    "sym": "WMT",
-   "mom63": 12.1,
-   "close": 120.53,
+   "mom63": 12.2,
+   "close": 120.65,
    "rv21_pctl": 26.0,
-   "chg1d": -1.69,
+   "chg1d": -1.59,
    "iv": "半",
    "gap": "ok",
    "earn": "?"
   },
   {
    "sym": "TJX",
-   "mom63": 9.9,
-   "close": 135.04,
+   "mom63": 10.1,
+   "close": 135.27,
    "rv21_pctl": 98.0,
-   "chg1d": -2.42,
+   "chg1d": -2.25,
    "iv": "全",
    "gap": "ok",
    "earn": "?"
@@ -2310,9 +2325,9 @@
   {
    "sym": "HD",
    "mom63": 9.6,
-   "close": 331.54,
+   "close": 331.42,
    "rv21_pctl": 39.0,
-   "chg1d": -2.38,
+   "chg1d": -2.42,
    "iv": "半",
    "gap": "ok",
    "earn": "?"
@@ -2322,52 +2337,52 @@
  "ownable6": [
   {
    "sym": "RBLX",
-   "mom63": 50.6,
-   "close": 71.43,
+   "mom63": 50.2,
+   "close": 71.26,
    "earn_td": -34,
    "earn_window": "清窗"
   },
   {
    "sym": "APP",
-   "mom63": 33.9,
-   "close": 437.39,
+   "mom63": 34.2,
+   "close": 438.27,
    "earn_td": -30,
    "earn_window": "清窗"
   },
   {
    "sym": "QLYS",
-   "mom63": 27.6,
-   "close": 233.59,
+   "mom63": 27.3,
+   "close": 233.12,
    "earn_td": -31,
    "earn_window": "清窗"
   },
   {
    "sym": "CSCO",
-   "mom63": 10.6,
-   "close": 119.16,
+   "mom63": 10.4,
+   "close": 118.99,
    "earn_td": -25,
    "earn_window": "清窗"
   },
   {
-   "sym": "CDNS",
-   "mom63": 9.9,
-   "close": 307.59,
-   "earn_td": 23,
+   "sym": "OKTA",
+   "mom63": 10.1,
+   "close": 207.03,
+   "earn_td": -16,
    "earn_window": "清窗"
   },
   {
-   "sym": "OKTA",
-   "mom63": 9.9,
-   "close": 206.82,
-   "earn_td": -16,
+   "sym": "CDNS",
+   "mom63": 9.5,
+   "close": 306.43,
+   "earn_td": 23,
    "earn_window": "清窗"
   }
  ],
  "cum": {
-  "margin": 4490.73,
+  "margin": 4489.78,
   "frac": 9.1,
   "cap_pct": 12.0,
-  "cash_after": 44654.39,
+  "cash_after": 44655.34,
   "dropped": [
    "TENB",
    "MOD",
@@ -2384,19 +2399,19 @@
    "long_k": 110.0,
    "contracts": 1,
    "entry_prem": 1.87,
-   "cur_prem": 1.55,
-   "pt_remaining": 83,
+   "cur_prem": 1.67,
+   "pt_remaining": 89,
    "margin_req": 1500.0,
-   "pnl_usd": 32.0,
-   "spot": 130.89,
+   "pnl_usd": 20.0,
+   "spot": 130.7125,
    "pt_zone": "未到",
    "id": "p17962251092346",
    "verified": true,
    "pt50": 0.94,
    "close_px": {
-    "mid": 1.55,
-    "worst": 1.63,
-    "best": 1.47
+    "mid": 1.67,
+    "worst": 1.75,
+    "best": 1.59
    },
    "close_verdict": "貴過唔落住"
   },
@@ -2413,7 +2428,7 @@
    "pt_remaining": null,
    "margin_req": null,
    "pnl_usd": null,
-   "spot": 663.31,
+   "spot": 661.6,
    "pt_zone": "未到",
    "id": "pTMO590_LONG_BONUS",
    "verified": true,
@@ -2430,14 +2445,14 @@
  "ytd": {
   "real_realized_hkd": -84146.0,
   "paper_realized_hkd": -79862.0,
-  "unrealized_hkd": 250.0,
+  "unrealized_hkd": 156.0,
   "base_hkd": 298309.596,
-  "portfolio_return_pct": -54.9,
-  "as_of": "2026-12-16T02:53:27.294432+08:00"
+  "portfolio_return_pct": -54.93,
+  "as_of": "2026-12-16T03:03:32.346645+08:00"
  },
  "risk": {
   "obligation_usd": 60500,
-  "equity_usd_live": 43313.6,
+  "equity_usd_live": 43313.3,
   "oblig_cash_ratio": 1.4,
   "margin_used_pct": 8.4,
   "cash_usd": 39472
@@ -2605,11 +2620,11 @@
   "fx": 7.78,
   "nav_usd": 49145.0,
   "single_cap_usd": 2457.0,
-  "total_hkd": 337846,
-  "equity_usd": 43313.6,
+  "total_hkd": 337844,
+  "equity_usd": 43313.3,
   "us_cash_power_usd": 39472,
-  "long_mv_hkd": 1622,
-  "fund_assets_hkd": 332790,
+  "long_mv_hkd": 1646,
+  "fund_assets_hkd": 332791,
   "init_margin_hkd": 28392,
   "maint_margin_hkd": 11752,
   "real_cash_hkd": 4852,
@@ -2622,7 +2637,7 @@
     "code": "US.DIS270115P125000",
     "shares": -1.0,
     "strike": 2.13,
-    "pnl_hkd": 280,
+    "pnl_hkd": 224,
     "expiry": "P1"
    },
    {
@@ -2630,7 +2645,7 @@
     "code": "US.WMT270122P110000",
     "shares": 2.0,
     "strike": 0.4,
-    "pnl_hkd": 432,
+    "pnl_hkd": 439,
     "expiry": "P1"
    },
    {
@@ -2638,7 +2653,7 @@
     "code": "US.TMO261218P590000",
     "shares": 1.0,
     "strike": 3.88,
-    "pnl_hkd": -2693,
+    "pnl_hkd": -2598,
     "expiry": "P5"
    },
    {
@@ -2646,12 +2661,12 @@
     "code": "US.DIS270115P110000",
     "shares": 1.0,
     "strike": 0.26,
-    "pnl_hkd": -32,
+    "pnl_hkd": -30,
     "expiry": "P1"
    }
   ],
   "unreal_stock_hkd": 0,
-  "unreal_opt_hkd": -2013,
+  "unreal_opt_hkd": -1965,
   "closed_88d_usd": -46896,
   "closed_88d_hkd": -364851,
   "closed_codes": {
@@ -2696,7 +2711,7 @@
    "WDC",
    "WMT"
   ],
-  "ts": "2026-12-16T02:45:22"
+  "ts": "2026-12-16T03:00:37"
  },
  "config": {
   "live": "基座 δ0.30/PT50/spr10/35td（拍板④）",
