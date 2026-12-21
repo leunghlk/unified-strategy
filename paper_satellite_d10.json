@@ -1145,18 +1145,21 @@
    "contracts": 1,
    "margin": 2464.0,
    "iv": 1.064,
-   "status": "open",
+   "status": "closed",
    "shadow": true,
-   "mark": 3.59,
+   "mark": 2.67,
    "mark_src": "Futu",
    "track": "std",
    "dte_td": 14,
    "pool": "117",
    "config": "satellite 10td+PT50+δ0.30 池=117+C96",
    "rv21_pctl": 95.0,
-   "spot_last": 374.8299865722656,
-   "unrealized": 175.8,
-   "close_worst": 4.55
+   "spot_last": 385.1300048828125,
+   "unrealized": 267.8,
+   "close_worst": 3.61,
+   "exit_date": "2026-12-21",
+   "exit_reason": "PT50（mark 2.670 ≤ 50%×credit 5.36）",
+   "realized": 267.8
   },
   {
    "date": "2026-12-19",
@@ -1172,16 +1175,16 @@
    "iv": 0.927,
    "status": "open",
    "shadow": true,
-   "mark": 3.0,
+   "mark": 2.745,
    "mark_src": "Futu",
    "track": "std",
    "dte_td": 14,
    "pool": "117",
    "config": "satellite 10td+PT50+δ0.30 池=117+C96",
    "rv21_pctl": 94.4,
-   "spot_last": 255.13999938964844,
-   "close_worst": 4.0,
-   "unrealized": -1.2
+   "spot_last": 258.58331298828125,
+   "close_worst": 4.3,
+   "unrealized": 24.3
   }
  ],
  "closed": [
@@ -2316,15 +2319,37 @@
    "exit_date": "2026-12-21",
    "exit_reason": "PT50（mark 2.325 ≤ 50%×credit 4.74）",
    "realized": 240.3
+  },
+  {
+   "date": "2026-12-18",
+   "sym": "NET",
+   "spot": 366.05,
+   "short_k": 330.0,
+   "long_k": 300.0,
+   "expiry": "2027-01-08",
+   "credit": 5.36,
+   "credit_worst": 3.75,
+   "contracts": 1,
+   "margin": 2464.0,
+   "iv": 1.064,
+   "status": "closed",
+   "shadow": true,
+   "mark": 2.67,
+   "mark_src": "Futu",
+   "track": "std",
+   "dte_td": 14,
+   "pool": "117",
+   "config": "satellite 10td+PT50+δ0.30 池=117+C96",
+   "rv21_pctl": 95.0,
+   "spot_last": 385.1300048828125,
+   "unrealized": 267.8,
+   "close_worst": 3.61,
+   "exit_date": "2026-12-21",
+   "exit_reason": "PT50（mark 2.670 ≤ 50%×credit 5.36）",
+   "realized": 267.8
   }
  ],
  "log": [
-  {
-   "date": "2026-12-04",
-   "acts": [
-    "跳過合計 71（hiIV閘 46〔例：MPWR worst9.60<13.00、MPWR w6(無真 width 格)、UI(無真鏈)〕／未過最低線(worst) 1／width<15 0／無真鏈 24）——寧願不做"
-   ]
-  },
   {
    "date": "2026-12-05",
    "acts": [
@@ -2561,20 +2586,28 @@
     "PT50 平 AVGO 4.74→2.33（Futu mark）realized +240",
     "跳過合計 58（hiIV閘 47〔例：MPWR worst4.40<17.00、MPWR w6(無真 width 格)、UI hiIV 71<90〕／未過最低線(worst) 3／width<15 0／無真鏈 8）——寧願不做"
    ]
+  },
+  {
+   "date": "2026-12-21",
+   "acts": [
+    "PT50 平 NET 5.36→2.67（Futu mark）realized +268",
+    "↻ 贏腿即日回收：今日折 1 張，freed margin 補開（day std 0/7、w6 0/3）",
+    "跳過合計 60（hiIV閘 47〔例：MPWR(無真鏈)、MPWR w6(無真 width 格)、UI hiIV 71<90〕／未過最低線(worst) 3／width<15 0／無真鏈 10）——寧願不做"
+   ]
   }
  ],
  "config": "satellite 10td+PT50+δ0.30（2026-11-10 三路研究拍板）",
  "summary": {
-  "as_of": "2026-12-21 21:50",
-  "open_n": 2,
-  "realized": 1436.1,
-  "unrealized": 174.6,
-  "total": 1610.7,
-  "nav_paper": 50755.7,
-  "shadow_n": 2,
-  "margin_used": 4164.0,
-  "closed_n": 41,
-  "std_open_n": 2,
+  "as_of": "2026-12-21 22:32",
+  "open_n": 1,
+  "realized": 1703.9,
+  "unrealized": 24.3,
+  "total": 1728.2,
+  "nav_paper": 50873.2,
+  "shadow_n": 1,
+  "margin_used": 1700.0,
+  "closed_n": 42,
+  "std_open_n": 1,
   "w6_open_n": 0,
   "w6_realized": 0,
   "w6_unrealized": 0,
@@ -2584,7 +2617,7 @@
    "w6": 0
   }
  },
- "fp": "[12.55, 7.8, 2.11, 1.315, 2.04, 19.38, 1.85, 3.205, 3.135, 11.3, 2.145, 16.625, 3.07, 1.09, 1.22, 2.45, 6.1, 1.575, 2.525, 1.225, 0.475, 1.4, 19.4, 0.0, 11.86, 0.0, 21.75, 2.36, 5.135, 3.715, 2.72, 5.285, 4.04, 2.72, 5.24, 4.06, 3.205, 3.0, 1.725, 2.545, 2.325, 3.59, 3.0, 174.6, 1436.1, 2, 41]",
+ "fp": "[12.55, 7.8, 2.11, 1.315, 2.04, 19.38, 1.85, 3.205, 3.135, 11.3, 2.145, 16.625, 3.07, 1.09, 1.22, 2.45, 6.1, 1.575, 2.525, 1.225, 0.475, 1.4, 19.4, 0.0, 11.86, 0.0, 21.75, 2.36, 5.135, 3.715, 2.72, 5.285, 4.04, 2.72, 5.24, 4.06, 3.205, 3.0, 1.725, 2.545, 2.325, 2.67, 2.745, 24.3, 1703.9, 1, 42]",
  "day": {
   "date": "2026-12-21",
   "std": 0,
