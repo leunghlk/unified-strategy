@@ -520,6 +520,22 @@
    "mark": 5.065,
    "mark_src": "Futu",
    "unrealized": 585.3
+  },
+  {
+   "date": "2026-12-21",
+   "sym": "RBLX",
+   "spot": 71.85,
+   "short_k": 60.0,
+   "long_k": 50.0,
+   "expiry": "2027-02-19",
+   "credit": 1.96,
+   "credit_worst": 1.67,
+   "contracts": 3,
+   "margin": 2412.0,
+   "iv": 0.713,
+   "status": "open",
+   "shadow": true,
+   "config": "winner PT60+δ0.28"
   }
  ],
  "closed": [
@@ -985,12 +1001,6 @@
  ],
  "log": [
   {
-   "date": "2026-11-30",
-   "acts": [
-    "PT60 平 TENB 0.53→0.07（Futu mark）realized +310"
-   ]
-  },
-  {
    "date": "2026-12-01",
    "acts": [
     "🪜 L5 fire：book 過 +5% rung 1 → trim UI（max-width）realized +201、累計 banked $201"
@@ -1223,18 +1233,29 @@
     "skip S（executable-worst $0.45 ＜ 最低線 1.50——真倉同一把尺，唔追價）",
     "skip RBLX（executable-worst $0.99 ＜ 最低線 1.50——真倉同一把尺，唔追價）"
    ]
+  },
+  {
+   "date": "2026-12-21",
+   "acts": [
+    "skip RPD（executable-worst $-0.35 ＜ 最低線 1.50——真倉同一把尺，唔追價）",
+    "skip TENB（executable-worst $-1.45 ＜ 最低線 1.50——真倉同一把尺，唔追價）",
+    "skip S（executable-worst $0.25 ＜ 最低線 1.50——真倉同一把尺，唔追價）",
+    "shadow 開倉（簿級 🔴 test-only） RBLX 60.0/50.0 credit 1.96×3張",
+    "🔁 真倉鏡像 ticket：RBLX ×2張（shadow半量）pending",
+    "skip UI（executable-worst 冇價 ＜ 最低線 7.30——真倉同一把尺，唔追價）"
+   ]
   }
  ],
  "summary": {
-  "as_of": "2026-12-20 21:40",
+  "as_of": "2026-12-21 21:40",
   "week": 2,
-  "open_n": 3,
+  "open_n": 4,
   "realized": 4026.84,
   "unrealized": -242.9,
   "total": 3783.94,
   "nav_paper": 52928.94,
-  "shadow_n": 3,
-  "margin_used": 7859.59
+  "shadow_n": 4,
+  "margin_used": 10271.59
  },
- "fp": "[2.055, 4.265, 0.46, 2.03, 14.019, 3.995, 1.641, 4.802, 1.1, 0.025, 0.075, 0.875, 0.075, 0.55, 0.0, 0.244, 0.15, 0.325, 2.575, 1.828, 7.385, 5.065, -242.9, 4026.84, 3, 19]"
+ "fp": "[2.055, 4.265, 0.46, 2.03, 14.019, 3.995, 1.641, 4.802, 1.1, 0.025, 0.075, 0.875, 0.075, 0.55, 0.0, 0.244, 0.15, 0.325, 2.575, 1.828, 7.385, 5.065, -1, -242.9, 4026.84, 4, 19]"
 }
