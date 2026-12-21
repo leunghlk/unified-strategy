@@ -39,7 +39,7 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 71.76000213623047,
+   "spot_last": 71.94999694824219,
    "mark_ks": 70.0,
    "mark_kl": 60.0,
    "mark": 2.5,
@@ -496,10 +496,10 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 282.29998779296875,
-   "mark": 6.985,
+   "spot_last": 282.82000732421875,
+   "mark": 6.86,
    "mark_src": "Futu",
-   "unrealized": 0.3
+   "unrealized": 12.8
   },
   {
    "date": "2026-12-07",
@@ -513,13 +513,16 @@
    "contracts": 1,
    "margin": 3407.5,
    "iv": 0.619,
-   "status": "open",
+   "status": "closed",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 484.4200134277344,
-   "mark": 5.005,
+   "spot_last": 485.1000061035156,
+   "mark": 4.955,
    "mark_src": "Futu",
-   "unrealized": 591.3
+   "unrealized": 596.3,
+   "exit_date": "2026-12-22",
+   "exit_reason": "L5 梯式 de-gross（rung 2 · trim max-width）",
+   "realized": 596.3
   },
   {
    "date": "2026-12-21",
@@ -536,7 +539,7 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 78.05000305175781,
+   "spot_last": 77.9749984741211,
    "mark": 1.33,
    "mark_src": "Futu",
    "unrealized": 185.4
@@ -1001,15 +1004,32 @@
    "exit_date": "2026-12-18",
    "exit_reason": "PT60（mark 1.641 ≤ 40%×credit 4.20）",
    "realized": 509.43
+  },
+  {
+   "date": "2026-12-07",
+   "sym": "PANW",
+   "spot": 466.61,
+   "short_k": 420.0,
+   "long_k": 375.0,
+   "expiry": "2027-01-22",
+   "credit": 10.93,
+   "credit_worst": 6.3,
+   "contracts": 1,
+   "margin": 3407.5,
+   "iv": 0.619,
+   "status": "closed",
+   "shadow": true,
+   "config": "winner PT60+δ0.28",
+   "spot_last": 485.1000061035156,
+   "mark": 4.955,
+   "mark_src": "Futu",
+   "unrealized": 596.3,
+   "exit_date": "2026-12-22",
+   "exit_reason": "L5 梯式 de-gross（rung 2 · trim max-width）",
+   "realized": 596.3
   }
  ],
  "log": [
-  {
-   "date": "2026-12-01",
-   "acts": [
-    "🪜 L5 fire：book 過 +5% rung 1 → trim UI（max-width）realized +201、累計 banked $201"
-   ]
-  },
   {
    "date": "2026-12-01",
    "acts": [
@@ -1248,18 +1268,24 @@
     "🔁 真倉鏡像 ticket：RBLX ×2張（shadow半量）pending",
     "skip UI（executable-worst 冇價 ＜ 最低線 7.30——真倉同一把尺，唔追價）"
    ]
+  },
+  {
+   "date": "2026-12-22",
+   "acts": [
+    "🪜 L5 fire：book 過 +5% rung 2 → trim PANW（max-width）realized +596、累計 banked $797"
+   ]
   }
  ],
  "summary": {
-  "as_of": "2026-12-22 00:39",
+  "as_of": "2026-12-22 00:44",
   "week": 2,
-  "open_n": 4,
-  "realized": 4026.84,
-  "unrealized": 871.0,
-  "total": 4897.84,
-  "nav_paper": 54042.84,
-  "shadow_n": 4,
-  "margin_used": 10271.59
+  "open_n": 3,
+  "realized": 4623.14,
+  "unrealized": 292.2,
+  "total": 4915.34,
+  "nav_paper": 54060.34,
+  "shadow_n": 3,
+  "margin_used": 6864.09
  },
- "fp": "[2.055, 2.5, 0.46, 2.03, 14.019, 3.995, 1.641, 4.802, 1.1, 0.025, 0.075, 0.875, 0.075, 0.55, 0.0, 0.244, 0.15, 0.325, 2.575, 1.828, 6.985, 5.005, 1.33, 871.0, 4026.84, 4, 19]"
+ "fp": "[2.055, 2.5, 0.46, 2.03, 14.019, 3.995, 1.641, 4.802, 1.1, 0.025, 0.075, 0.875, 0.075, 0.55, 0.0, 0.244, 0.15, 0.325, 2.575, 1.828, 6.86, 4.955, 1.33, 292.2, 4623.14, 3, 20]"
 }
