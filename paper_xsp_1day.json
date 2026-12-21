@@ -456,8 +456,34 @@
    "contracts": 3,
    "margin": 2431.5,
    "iv": 0.203,
-   "status": "open",
+   "status": "closed",
    "mark": 1.895,
+   "mark_src": "Futu",
+   "delta": 0.3,
+   "dte_td": 1,
+   "pool": "index",
+   "config": "XSP 1-day skip-FOMC",
+   "exit_date": "2026-12-22",
+   "exit_reason": "cash-settle（XSP 734.92）",
+   "settle_xsp": 734.92,
+   "intrinsic": 0.0,
+   "realized": 564.9
+  },
+  {
+   "date": "2026-12-22",
+   "sym": "XSP",
+   "spot": 734.92,
+   "short_k": 731.0,
+   "long_k": 721.0,
+   "expiry": "2026-12-23",
+   "credit": 1.085,
+   "credit_worst": 1.06,
+   "credit_min": 1.0,
+   "contracts": 3,
+   "margin": 2674.5,
+   "iv": 0.17,
+   "status": "open",
+   "mark": 1.085,
    "mark_src": "Futu",
    "delta": 0.3,
    "dte_td": 1,
@@ -907,6 +933,32 @@
    "settle_xsp": 719.66,
    "intrinsic": 0.0,
    "realized": 591.9
+  },
+  {
+   "date": "2026-12-18",
+   "sym": "XSP",
+   "spot": 719.66,
+   "short_k": 715.0,
+   "long_k": 705.0,
+   "expiry": "2026-12-21",
+   "credit": 1.895,
+   "credit_worst": 1.85,
+   "credit_min": 1.0,
+   "contracts": 3,
+   "margin": 2431.5,
+   "iv": 0.203,
+   "status": "closed",
+   "mark": 1.895,
+   "mark_src": "Futu",
+   "delta": 0.3,
+   "dte_td": 1,
+   "pool": "index",
+   "config": "XSP 1-day skip-FOMC",
+   "exit_date": "2026-12-22",
+   "exit_reason": "cash-settle（XSP 734.92）",
+   "settle_xsp": 734.92,
+   "intrinsic": 0.0,
+   "realized": 564.9
   }
  ],
  "log": [
@@ -1102,18 +1154,25 @@
    "acts": [
     "已有 open 持倉（2026-12-18 結 2026-12-21）——唔重複開"
    ]
+  },
+  {
+   "date": "2026-12-22",
+   "acts": [
+    "結算 XSP 715.0/705.0 XSP 734.92 intrinsic 0.00 realized +565",
+    "開倉（真鏈） XSP 731.0/721.0 2026-12-23 δ~0.30 worst 1.06≥1.00 mid 1.08×3張 margin $2674（VIX 17.0）"
+   ]
   }
  ],
  "config": "XSP 1-day δ0.30/w$10×3張 hold-to-settle skip-FOMC（11-12 拍板③，豁免 credit_min max(10%w,$0.50)）",
  "summary": {
-  "as_of": "2026-12-19 05:10",
+  "as_of": "2026-12-22 05:10",
   "open_n": 1,
-  "realized": -3613.21,
-  "closed_n": 17,
-  "nav_paper": 45531.79,
-  "win_n": 12,
-  "margin_used": 2431.5,
+  "realized": -3048.31,
+  "closed_n": 18,
+  "nav_paper": 46096.69,
+  "win_n": 13,
+  "margin_used": 2674.5,
   "review": "2026-11-26"
  },
- "fp": "[\"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"open\", -3613.21]"
+ "fp": "[\"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"closed\", \"open\", -3048.31]"
 }
