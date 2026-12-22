@@ -303,6 +303,14 @@ def _run(mode):
                 acts.append("skip %s（executable-worst %s ＜ 最低線 %.2f——真倉同一把尺，唔追價）"
                             % (c["sym"], ("$%.2f" % _cw) if _cw is not None else "冇價", _cmin))
                 continue
+            # ⭐12-23 同一把尺（5% 單名錨）：margin=(寬−worst)×100×n ≤ 5%×paper NAV——
+            #   mirror 同款閘（NET/APP 12-22 實錄：爆錨真倉擋、paper 照開＝噪音源）。爆錨 → paper 同步 skip
+            _mg = max(float(c["short_k"]) - float(c["long_k"]) - _cw, 0.0) * 100 * int(c["contracts"])
+            _nav5 = float((book.get("summary") or {}).get("nav_paper") or NAV_USD) * 0.05
+            if _mg > _nav5:
+                acts.append("skip %s（單名按金 $%.0f > 5%%×NAV $%.0f——真倉同一把尺，5%% 錨擋）"
+                            % (c["sym"], _mg, _nav5))
+                continue
             try:
                 iv = float(c.get("iv_used") or 35) / 100.0
             except Exception:

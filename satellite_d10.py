@@ -195,7 +195,15 @@ def _earn_within(sym, dte_td):
 
 
 def _open_one(book, c, ks, kl, expiry, mid, worst, width, credit_min, track, blocked, rv, acts, tag):
-    """共用落簿：已過閘嘅一張 spread。回 margin（加落 counter 用）。"""
+    """共用落簿：已過閘嘅一張 spread。回 margin（加落 counter 用）。
+    ⭐12-23 同一把尺（5% 單名錨）：margin=(寬−worst)×100×n > 5%×paper NAV → 拒開（NET 12-22 實錄
+    ——mirror 同款閘擋咗真倉、paper 照開＝噪音源；爆錨即係貼價大倉，10-15 爆倉同款形）。"""
+    _mg = max(width - float(worst or 0), 0.0) * 100 * int(c.get("contracts") or 1)
+    _nav5 = float((book.get("summary") or {}).get("nav_paper") or 49145.0) * 0.05
+    if _mg > _nav5:
+        acts.append("skip %s（單名按金 $%.0f > 5%%×NAV $%.0f——真倉同一把尺，5%% 錨擋）"
+                    % (c.get("sym"), _mg, _nav5))
+        return 0.0
     margin = round(width * 100 - float(mid) * 100, 2)
     try:
         iv = float(c.get("iv_used") or 35) / 100.0
