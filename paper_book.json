@@ -543,6 +543,22 @@
    "mark": 1.21,
    "mark_src": "Futu",
    "unrealized": 221.4
+  },
+  {
+   "date": "2026-12-22",
+   "sym": "APP",
+   "spot": 496.16,
+   "short_k": 440.0,
+   "long_k": 390.0,
+   "expiry": "2027-02-19",
+   "credit": 13.35,
+   "credit_worst": 6.4,
+   "contracts": 1,
+   "margin": 3665.0,
+   "iv": 0.7090000000000001,
+   "status": "open",
+   "shadow": true,
+   "config": "winner PT60+δ0.28"
   }
  ],
  "closed": [
@@ -1033,13 +1049,6 @@
   {
    "date": "2026-12-01",
    "acts": [
-    "shadow 開倉（簿級 🔴 test-only） TENB 44.0/39.0 credit 1.0×6張",
-    "shadow 開倉（簿級 🔴 test-only） TLN 330.0/290.0 credit 7.28×1張"
-   ]
-  },
-  {
-   "date": "2026-12-01",
-   "acts": [
     "PT60 平 CHKP 2.05→0.55（Futu mark）realized +149"
    ]
   },
@@ -1274,18 +1283,29 @@
    "acts": [
     "🪜 L5 fire：book 過 +5% rung 2 → trim PANW（max-width）realized +596、累計 banked $797"
    ]
+  },
+  {
+   "date": "2026-12-22",
+   "acts": [
+    "skip RPD（executable-worst $-0.75 ＜ 最低線 1.50——真倉同一把尺，唔追價）",
+    "skip TENB（executable-worst $-1.90 ＜ 最低線 1.50——真倉同一把尺，唔追價）",
+    "shadow 開倉（簿級 🔴 test-only） APP 440.0/390.0 credit 13.35×1張",
+    "🔁 真倉鏡像 ticket：APP ×1張（shadow半量）pending",
+    "skip TLN（executable-worst $3.90 ＜ 最低線 4.00——真倉同一把尺，唔追價）",
+    "skip S（executable-worst $0.40 ＜ 最低線 1.50——真倉同一把尺，唔追價）"
+   ]
   }
  ],
  "summary": {
-  "as_of": "2026-12-22 11:46",
+  "as_of": "2026-12-22 21:40",
   "week": 2,
-  "open_n": 3,
+  "open_n": 4,
   "realized": 4623.14,
   "unrealized": 471.2,
   "total": 5094.34,
   "nav_paper": 54239.34,
-  "shadow_n": 3,
-  "margin_used": 6864.09
+  "shadow_n": 4,
+  "margin_used": 10529.09
  },
- "fp": "[2.055, 2.305, 0.46, 2.03, 14.019, 3.995, 1.641, 4.802, 1.1, 0.025, 0.075, 0.875, 0.075, 0.55, 0.0, 0.244, 0.15, 0.325, 2.575, 1.828, 6.405, 4.955, 1.21, 471.2, 4623.14, 3, 20]"
+ "fp": "[2.055, 2.305, 0.46, 2.03, 14.019, 3.995, 1.641, 4.802, 1.1, 0.025, 0.075, 0.875, 0.075, 0.55, 0.0, 0.244, 0.15, 0.325, 2.575, 1.828, 6.405, 4.955, 1.21, -1, 471.2, 4623.14, 4, 20]"
 }
