@@ -38,12 +38,13 @@ def main():
             d = json.load(open(os.path.join(DIR, f)))
         except Exception:
             continue
+        # ⭐每簿各自嘅 wiring 接線日：winner 12-08／衛星 12-22（12-19 週六回收補開倉實錄）
+        cutoff = "2026-12-22" if "satellite" in f else "2026-12-08"
         for e in (d.get("entries") or []):
             if e.get("status") != "open":
                 continue
             opened = str(e.get("date") or "")
-            # pre-wiring 舊倉（12-08 前）唔對數——已拍板照 paper 跑
-            if opened < "2026-12-08":
+            if opened < cutoff:
                 continue
             exp = str(e.get("expiry") or "")
             oid = "O-%s-%s-%s" % (e.get("sym"), exp, opened)
