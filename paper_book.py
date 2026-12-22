@@ -32,6 +32,52 @@ START = "2026-11-03"    # 觀察期第一個交易日（11-02 為 setup 日）
 LADDER_STEP_PCT = 5.0
 LADDER_COOL_TD = 5
 LADDER_STATE = os.path.join(DIR, "ladder_state.json")
+# ⭐12-08 用戶拍板（C）：paper 新開倉同步真倉 — shadow（AI封/RED）＝半量 max(1,round(N/2))；
+#   非封期正式開＝1:1 全量（11-30 拍板②）。本檔只負責發 ticket（real_mirror_queue.json），
+#   真單由 real_mirror_exec.py（launchd 每 5 分鐘，ET 09:45 起）消費＋腿紀律執行。
+MIRROR_Q = os.path.join(DIR, "real_mirror_queue.json")
+
+
+def _mirror_load():
+    try:
+        q = json.load(open(MIRROR_Q))
+        return q if isinstance(q, list) else []
+    except Exception:
+        return []
+
+
+def _mirror_emit(t):
+    q = _mirror_load()
+    q.append(t)
+    tmp = MIRROR_Q + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(q, f, indent=1, ensure_ascii=False)
+    os.replace(tmp, MIRROR_Q)
+
+
+def mirror_open_ticket(sym, ks, kl, expiry, n_paper, shadow, worst, book=None):
+    n_real = max(1, round(int(n_paper) / 2)) if shadow else int(n_paper)   # C：shadow 半量
+    t = dict(id="O-%s-%s-%s" % (sym, expiry, date.today().isoformat()), ts=datetime.now().isoformat(),
+             kind="open", sym=sym, short_k=ks, long_k=kl, expiry=expiry,
+             contracts_paper=int(n_paper), contracts_real=n_real, shadow=bool(shadow),
+             worst_at_open=worst, status="pending", retries=0,
+             book=book or "winner")   # ⭐12-22 satellite→cap 19,658；winner→26k
+    _mirror_emit(t)
+    return t
+
+
+def mirror_close_ticket(sym, ks, kl, expiry, reason):
+    # 對應 open ticket：冇 / 未做 / 已回零 → 唔使平（paper-only）
+    for t in reversed(_mirror_load()):
+        if (t.get("kind") == "open" and t.get("sym") == sym and t.get("expiry") == expiry
+                and t.get("status") == "done"):
+            _mirror_emit(dict(id="C-%s-%s-%s" % (sym, expiry, date.today().isoformat()),
+                              ts=datetime.now().isoformat(), kind="close", sym=sym,
+                              short_k=ks, long_k=kl, expiry=expiry,
+                              contracts_real=t.get("contracts_real"), reason=str(reason)[:60],
+                              status="pending", retries=0))
+            return
+
 
 
 def td_between(d0, d1):
@@ -157,16 +203,15 @@ def weeks_in(started):
 
 
 def et_session():
-    # ET 開市時段 guard（mark 模式 5 分鐘輪詢用）
+    # ET 開市時段 guard（mark 模式 5 分鐘輪詢用）⭐12-22 23 小時交易時段：ET 04:00–01:00(+1)
+    #   ——週末靠冇價自然 no-op，quote 閘自管 overnight 流動性
     try:
         from zoneinfo import ZoneInfo
         et = datetime.now(ZoneInfo("America/New_York"))
     except Exception:
         return False
-    if et.weekday() >= 5:
-        return False
     t = et.hour + et.minute / 60.0
-    return 9.5 <= t <= 16.05
+    return t >= 4.0 or t <= 1.0
 
 
 def main(mode="full"):
@@ -233,6 +278,7 @@ def _run(mode):
             e["realized"] = round((e["credit"] - mark) * 100 * e["contracts"] - FEE_PER_CT * e["contracts"], 2)
             book["closed"].append(e)
             acts.append("PT60 平 %s %.2f→%.2f（%s mark）realized %+.0f" % (e["sym"], e["credit"], mark, mark_src, e["realized"]))
+            mirror_close_ticket(e["sym"], e["short_k"], e["long_k"], e["expiry"], e["exit_reason"])
         elif (de - date.today()).days <= 0:
             e["status"] = "closed"
             e["exit_date"] = today_iso
@@ -240,6 +286,7 @@ def _run(mode):
             e["realized"] = round((e["credit"] - mark) * 100 * e["contracts"] - FEE_PER_CT * e["contracts"], 2)
             book["closed"].append(e)
             acts.append("到期平 %s realized %+.0f" % (e["sym"], e["realized"]))
+            mirror_close_ticket(e["sym"], e["short_k"], e["long_k"], e["expiry"], e["exit_reason"])
 
     # 2) 新倉（shadow 模式：簿級 🔴 照開標 test-only；同 sym 冇 open）
     #    mark 模式（ET 開市 5 分鐘輪詢）只 MTM＋平倉判定，唔開新倉
@@ -267,6 +314,10 @@ def _run(mode):
                 margin=float(c["margin"]), iv=iv, status="open", shadow=sh, config="winner PT60+δ0.28"))
             acts.append(("shadow 開倉（簿級 🔴 test-only）" if sh else "開 paper 倉") +
                         " %s %s/%s credit %s×%d張" % (c["sym"], c["short_k"], c["long_k"], c["credit"], c["contracts"]))
+            _mt = mirror_open_ticket(c["sym"], c["short_k"], c["long_k"], c["expiry"],
+                                     int(c["contracts"]), sh, _cw)
+            acts.append("🔁 真倉鏡像 ticket：%s ×%d張（%s）pending" %
+                        (c["sym"], _mt["contracts_real"], "shadow半量" if sh else "1:1全量"))
 
     # 2.5) ⭐ L5 梯式 de-gross trim（11-17 paper 台啟用；ratchet 只升唔降）
     opens = [e for e in book["entries"] if e["status"] == "open"]

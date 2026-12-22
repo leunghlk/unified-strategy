@@ -23,6 +23,8 @@
 #     ＝閘靜默失效（INTU 級事故温床）——改用已 import 嘅 date。
 import json, math, os, subprocess, sys
 from datetime import date, datetime, timedelta
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from paper_book import mirror_open_ticket, mirror_close_ticket   # ⭐12-22 衛星切真倉 1:1
 
 DIR = os.path.dirname(os.path.abspath(__file__))
 BOOK = os.path.join(DIR, "paper_satellite_d10.json")
@@ -154,15 +156,15 @@ def chain_mid(sym, expiry, ks, kl):
 
 
 def et_session():
+    # ⭐12-22 23 小時交易時段（用戶令）：ET 04:00–01:00(+1)——週末靠冇價自然 no-op
+    #   （chain_mid 冇價 → continue，quote 閘自管 overnight 流動性）
     try:
         from zoneinfo import ZoneInfo
         et = datetime.now(ZoneInfo("America/New_York"))
     except Exception:
         return False
-    if et.weekday() >= 5:
-        return False
     t = et.hour + et.minute / 60.0
-    return 9.5 <= t <= 16.05
+    return t >= 4.0 or t <= 1.0
 
 
 def _earn_within(sym, dte_td):
@@ -207,6 +209,13 @@ def _open_one(book, c, ks, kl, expiry, mid, worst, width, credit_min, track, blo
         shadow=sh, mark=float(mid), mark_src="Futu", track=track,
         dte_td=c.get("dte_td"), pool=c.get("pool", "C96"),
         config="satellite 10td+PT50+δ0.30 池=117+C96", rv21_pctl=rv))
+    # ⭐12-22 衛星台切真倉 1:1（用戶拍板「跟足」）：開倉發 mirror ticket——
+    #   shadow=False→1:1 全量、book=satellite→用衛星自己 cap（19,658）
+    try:
+        _mt = mirror_open_ticket(c["sym"], ks, kl, expiry, int(c["contracts"]), False, float(worst), book="satellite")
+        acts.append("🔁 衛星真倉鏡像 ticket：%s %s/%s ×%d（1:1）pending" % (c["sym"], ks, kl, _mt["contracts_real"]))
+    except Exception as _e:
+        acts.append("🔴 衛星鏡像 ticket 發出失敗：%s — 請手動跟真倉！" % str(_e)[:60])
     _pre = "🧪 簿級 test-only" if sh else ""
     if track == "w6":
         acts.append("🧪w6 pilot 開倉（%s·真鏈 strict） %s %s/%s %s worst %.2f≥min %.2f mid %.2f×%d張（dte %s，%s）"
@@ -383,6 +392,7 @@ def _run(mode):
             book["closed"].append(e)
             n_closed_today += 1
             acts.append("PT50 平 %s %.2f→%.2f（%s mark）realized %+.0f" % (e["sym"], e["credit"], mark, mark_src, e["realized"]))
+            mirror_close_ticket(e["sym"], e["short_k"], e["long_k"], e["expiry"], e["exit_reason"])
         elif e["dte_td"] <= FORCE_DTE:
             # ⭐ dte≤3 硬平倉線——wheel320 實倉 dte=1 兩單災難（10-15 裂口日 −$16,480）教訓；
             #   短 tenor 尾端零緩衝，唔抱到期尾，mark 照真鏈／BS 出場
@@ -393,6 +403,7 @@ def _run(mode):
             book["closed"].append(e)
             n_closed_today += 1
             acts.append("dte≤3 硬平 %s realized %+.0f（wheel320 教訓閘）" % (e["sym"], e["realized"]))
+            mirror_close_ticket(e["sym"], e["short_k"], e["long_k"], e["expiry"], e["exit_reason"])
         elif (de - date.today()).days <= 0:
             e["status"] = "closed"
             e["exit_date"] = today_iso
@@ -401,6 +412,7 @@ def _run(mode):
             book["closed"].append(e)
             n_closed_today += 1
             acts.append("到期平 %s realized %+.0f" % (e["sym"], e["realized"]))
+            mirror_close_ticket(e["sym"], e["short_k"], e["long_k"], e["expiry"], e["exit_reason"])
 
     # 2) 新倉：full 模式照開；mark 模式今日有贏腿折→即晚回收補開（⭐11-12 拍板①PT50 即日回收，
     #    要 ET 場內（有真鏈）＋每日預算未滿）
