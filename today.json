@@ -84,7 +84,7 @@
     "checks": [
      {
       "q": "池→δ→DTE 30-45→credit 下限→三層閘",
-      "v": "今日 3 候選過三層閘（AI 3＋C96 0）",
+      "v": "今日 2 候選過三層閘（AI 2＋C96 0）",
       "hit": null,
       "yes": "",
       "no": "斬條件：判決檔❌／短腿 spread>35%% ⛔／可執行<50%% 票面❌"
@@ -97,7 +97,7 @@
     "checks": [
      {
       "q": "單腿 ≤5% NAV｜cum ≤12% NAV",
-      "v": "今日 cum margin=4885.0（cap 12%=5897.41）",
+      "v": "今日 cum margin=4875.5（cap 12%=5897.41）",
       "hit": null,
       "yes": "",
       "no": "超＝唔開（裂口日唯一防線，止蝕盤防唔到單夜×4）"
@@ -168,7 +168,7 @@
   ],
   "stop_protocol": null
  },
- "as_of": "2026-12-25 03:32 HKT",
+ "as_of": "2026-12-25 04:02 HKT",
  "bar_date": "2026-12-24",
  "data_fresh": true,
  "intraday": true,
@@ -214,7 +214,7 @@
   "iv_ok": 6,
   "earn_ok": 6,
   "gap_ok": 5,
-  "final": 3,
+  "final": 2,
   "verdict": "🔴 封刀"
  },
  "golden": {
@@ -320,57 +320,31 @@
    "earn_td": -42,
    "exec_credit": 0.6,
    "status": "⛔ 流動性閘",
-   "status_why": "短腿（賣）mid spread 37% >35%——收價 fiction，掛 mid 都收唔到（MAX_SPREAD_FRAC 0.35）"
+   "status_why": "短腿（賣）mid spread 40% >35%——收價 fiction，掛 mid 都收唔到（MAX_SPREAD_FRAC 0.35）"
   },
   {
    "sym": "RBLX",
    "spot": 77.61,
-   "short_k": 70.0,
-   "long_k": 65.0,
+   "short_k": 65.0,
+   "long_k": 55.0,
    "expiry": "2027-02-19",
    "dte_td": 40,
-   "credit": 1.52,
-   "credit_worst": 1.2,
+   "credit": 1.91,
+   "credit_worst": 1.59,
    "width_pct": 10,
    "credit_min": 1.5,
-   "contracts": 7,
-   "max_loss": 2436.0,
-   "premium_in": 1064.0,
-   "margin": 2436.0,
-   "cash_after": 50209.12,
-   "iv_used": 48.8,
-   "src": "鏈 mid（延遲價）",
+   "contracts": 3,
+   "max_loss": 2425.5,
+   "premium_in": 574.5,
+   "margin": 2425.5,
+   "cash_after": 49719.62,
+   "iv_used": 70.3,
+   "src": "鏈 mid（Futu OpenD）",
    "delta": 0.28,
    "rv21_pctl": 34.0,
    "earn_td": -41,
-   "exec_credit": 1.2,
-   "status": "✅ 可落",
-   "status_why": "短腿 11% 過閘；可執行 $1.20 對 mid $1.52（−21%）"
-  },
-  {
-   "sym": "GEN",
-   "spot": 32.82,
-   "short_k": 30.0,
-   "long_k": 30.0,
-   "expiry": "2027-02-19",
-   "dte_td": 40,
-   "credit": 0.01,
-   "credit_worst": -0.75,
-   "width_pct": 10,
-   "credit_min": 1.5,
-   "contracts": 1,
-   "max_loss": -1.0,
-   "premium_in": 1.0,
-   "margin": -1.0,
-   "cash_after": 49146.12,
-   "iv_used": 36.9,
-   "src": "鏈 mid（延遲價）",
-   "delta": 0.28,
-   "rv21_pctl": 44.0,
-   "earn_td": -42,
-   "exec_credit": -0.75,
-   "status": "⛔ 流動性閘",
-   "status_why": "短腿（賣）mid spread 81% >35%——收價 fiction，掛 mid 都收唔到（MAX_SPREAD_FRAC 0.35）"
+   "status": "⚠️ 無鏈",
+   "status_why": "bridge 攞唔到報價（開市前/收市後定價窗屬預期）——fail-closed 當封，唔好落；開市後 board trigger 自動補價"
   }
  ],
  "paper_candidates": [
@@ -394,51 +368,51 @@
   {
    "sym": "RBLX",
    "spot": 77.61,
-   "short_k": 70.0,
-   "long_k": 65.0,
+   "short_k": 65.0,
+   "long_k": 55.0,
    "expiry": "2027-02-19",
    "dte_td": 40,
-   "credit": 1.52,
-   "credit_worst": 1.2,
-   "contracts": 7,
-   "premium_in": 1064.0,
-   "margin": 2436.0,
-   "iv_used": 48.8,
-   "src": "鏈 mid（延遲價）",
+   "credit": 1.91,
+   "credit_worst": 1.59,
+   "contracts": 3,
+   "premium_in": 574.5,
+   "margin": 2425.5,
+   "iv_used": 70.3,
+   "src": "鏈 mid（Futu OpenD）",
    "delta": 0.28,
    "pt": "PT60"
   },
   {
    "sym": "APP",
    "spot": 505.65,
-   "short_k": 460.0,
-   "long_k": 410.0,
+   "short_k": 450.0,
+   "long_k": 400.0,
    "expiry": "2027-02-19",
    "dte_td": 40,
-   "credit": 14.7,
-   "credit_worst": 12.2,
+   "credit": 14.55,
+   "credit_worst": 11.6,
    "contracts": 1,
-   "premium_in": 1470.0,
-   "margin": 3530.0,
-   "iv_used": 50.8,
-   "src": "鏈 mid（延遲價）",
+   "premium_in": 1455.0,
+   "margin": 3545.0,
+   "iv_used": 68.5,
+   "src": "鏈 mid（Futu OpenD）",
    "delta": 0.28,
    "pt": "PT60"
   },
   {
    "sym": "S",
    "spot": 34.57,
-   "short_k": 30.0,
-   "long_k": 26.0,
+   "short_k": 31.0,
+   "long_k": 27.0,
    "expiry": "2027-02-19",
    "dte_td": 40,
-   "credit": 0.6,
-   "credit_worst": 0.2,
+   "credit": 0.8,
+   "credit_worst": 0.6,
    "contracts": 7,
-   "premium_in": 420.0,
-   "margin": 2380.0,
-   "iv_used": 64.7,
-   "src": "鏈 mid（延遲價）",
+   "premium_in": 560.0,
+   "margin": 2240.0,
+   "iv_used": 54.1,
+   "src": "鏈 mid（Futu OpenD）",
    "delta": 0.28,
    "pt": "PT60"
   },
@@ -446,16 +420,16 @@
    "sym": "GEN",
    "spot": 32.82,
    "short_k": 30.0,
-   "long_k": 30.0,
+   "long_k": 27.0,
    "expiry": "2027-02-19",
    "dte_td": 40,
-   "credit": 0.01,
-   "credit_worst": -0.75,
-   "contracts": 1,
-   "premium_in": 1.0,
-   "margin": -1.0,
-   "iv_used": 36.9,
-   "src": "鏈 mid（延遲價）",
+   "credit": 0.5,
+   "credit_worst": 0.01,
+   "contracts": 9,
+   "premium_in": 450.0,
+   "margin": 2250.0,
+   "iv_used": 42.9,
+   "src": "鏈 mid（Futu OpenD）",
    "delta": 0.28,
    "pt": "PT60"
   }
@@ -475,20 +449,10 @@
    "sym": "RBLX",
    "pool": null,
    "rv21_pctl": 34.0,
-   "cur_width": 5.0,
+   "cur_width": 10.0,
    "cur_width_pct": 10,
    "pilot_width": 10,
-   "pilot_long_k": 60.0,
-   "pilot_credit_min": 1.5
-  },
-  {
-   "sym": "GEN",
-   "pool": null,
-   "rv21_pctl": 44.0,
-   "cur_width": 0.0,
-   "cur_width_pct": 10,
-   "pilot_width": 10,
-   "pilot_long_k": 20.0,
+   "pilot_long_k": 55.0,
    "pilot_credit_min": 1.5
   }
  ],
@@ -2541,13 +2505,14 @@
   }
  ],
  "cum": {
-  "margin": 4885.0,
+  "margin": 4875.5,
   "frac": 9.9,
   "cap_pct": 12.0,
-  "cash_after": 44260.12,
+  "cash_after": 44269.62,
   "dropped": [
    "APP",
-   "S"
+   "S",
+   "GEN"
   ]
  },
  "positions": [],
@@ -2558,11 +2523,11 @@
   "unrealized_hkd": 0,
   "base_hkd": 336340.212,
   "portfolio_return_pct": -48.81,
-  "as_of": "2026-12-25T03:30:08.374438+08:00"
+  "as_of": "2026-12-25T04:02:14.260347+08:00"
  },
  "risk": {
   "obligation_usd": 0,
-  "equity_usd_live": 43139.8,
+  "equity_usd_live": 43142.6,
   "oblig_cash_ratio": 0.0,
   "margin_used_pct": 5.0,
   "cash_usd": 40777
@@ -2730,12 +2695,12 @@
   "fx": 7.78,
   "nav_usd": 49145.0,
   "single_cap_usd": 2457.0,
-  "total_hkd": 336490,
-  "equity_usd": 43139.8,
+  "total_hkd": 336513,
+  "equity_usd": 43142.6,
   "us_cash_power_usd": 40777,
   "long_mv_hkd": 47,
-  "fund_assets_hkd": 336443,
-  "init_margin_hkd": 16822,
+  "fund_assets_hkd": 336466,
+  "init_margin_hkd": 16823,
   "maint_margin_hkd": 0,
   "real_cash_hkd": 0,
   "anchor_hkd": 382349,
@@ -2793,7 +2758,7 @@
    "WDC",
    "WMT"
   ],
-  "ts": "2026-12-25T03:25:02"
+  "ts": "2026-12-25T04:00:13"
  },
  "config": {
   "live": "基座 δ0.30/PT50/spr10/35td（拍板④）",
@@ -2801,7 +2766,7 @@
  },
  "notes": [
   "⚠️ 引擎 CSV 錨日 2026-10-28 已 42td 舊——earnings_days 已 rebase、rv21_pctl 已轉新鮮 yf 現算（11-10 根修）",
-  "累計 12% NAV 閘裁走 2 個候選（APP、S；12% 上限=5897 美元）",
+  "累計 12% NAV 閘裁走 3 個候選（APP、S、GEN；12% 上限=5897 美元）",
   "user paper mark 失敗 V：ValueError",
   "user paper mark 失敗 ZS：ValueError"
  ]
