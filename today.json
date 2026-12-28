@@ -16,7 +16,7 @@
      },
      {
       "q": "廣度塌陷（RSP 全市閘／-20pct 速度鐘）？",
-      "v": "regime=warning",
+      "v": "regime=partial_kill",
       "hit": false,
       "yes": "⛔全停",
       "no": "→A3"
@@ -57,14 +57,14 @@
      },
      {
       "q": "指數腿（SPX/XSP PCS）？",
-      "v": "VIX 16.9＋regime warning＋RED=False（floor20：VIX≥20 先開）",
+      "v": "VIX 16.9＋regime partial_kill＋RED=False（floor20：VIX≥20 先開）",
       "hit": true,
       "yes": "封（VIX<20 冇肉／塌陷／RED 停新開）",
       "no": "✅ 開（δ 錨 0.29／部署底 0.25）"
      },
      {
       "q": "單名 AI 池？",
-      "v": "regime=warning／熊門=True／RED=False",
+      "v": "regime=partial_kill／熊門=True／RED=False",
       "hit": true,
       "yes": "封（熊門/RED/塌陷）",
       "no": "✅ screen 過閘"
@@ -168,7 +168,7 @@
   ],
   "stop_protocol": null
  },
- "as_of": "2026-12-29 04:05 HKT",
+ "as_of": "2026-12-29 04:16 HKT",
  "bar_date": "2026-10-28",
  "data_fresh": false,
  "intraday": false,
@@ -179,16 +179,16 @@
   "vix_chg": -0.61,
   "vix_band": "<20",
   "band_action": "牛狀態放行單名（SPX≥SMA200，⭐11-02 拍板）；XSP 照封",
-  "breadth": 50.0,
-  "breadth_regime": "warning",
-  "breadth_5d": 40.0,
+  "breadth": 0.0,
+  "breadth_regime": "partial_kill",
+  "breadth_5d": 0.0,
   "speed_bell": false,
   "rsp_above": null,
   "rsp_below_recent5": false,
   "mkt_gate_bad": null,
   "spx_sma200": null,
   "mkt_state": "nan",
-  "et_note": "ET 而家 2026-12-28 週一（休市）——最新美股交易日係 2026-10-28（週三），HKT 而家 12-29 04:05",
+  "et_note": "ET 而家 2026-12-28 週一（休市）——最新美股交易日係 2026-10-28（週三），HKT 而家 12-29 04:16",
   "bar_wd": "週三"
  },
  "radar": {
@@ -200,8 +200,8 @@
   "note": "🟡 YEL——單名照做，δ 縮深至 0.28（10-18 判決）"
  },
  "verdict": {
-  "level": "🟡 全封（熊狀態門）",
-  "txt": "VIX 16.9 <20 且熊狀態（SPX 7744 < SMA200 nan 或攞唔到）→ XSP＋單名新倉一律唔開（fail-closed）；現有腿照 PT50/roll",
+  "level": "🔴 封刀（局部殺戮）",
+  "txt": "AI 池廣度 0.0<50 且 VIX band（<20）唔放行單名／指數腿 → 全封；現有腿照 PT50/roll",
   "delta_single": 0.28,
   "delta_note": "δ0.28＝基座 0.30 −0.02（雷達 YEL 縮深，唔係 winner）",
   "ai_sealed": true,
@@ -209,13 +209,13 @@
  },
  "funnel": {
   "pool": 119,
-  "mom_pos": 53,
+  "mom_pos": 56,
   "top6": 6,
   "iv_ok": 5,
   "earn_ok": 6,
   "gap_ok": 6,
   "final": 0,
-  "verdict": "🟡 全封（熊狀態門）"
+  "verdict": "🔴 封刀（局部殺戮）"
  },
  "golden": {
   "in_window": true,
@@ -225,7 +225,7 @@
  "screen": [
   {
    "sym": "RPD",
-   "mom63": 80.2,
+   "mom63": 86.5,
    "close": 17.68,
    "rv21_pctl": 63.0,
    "earn_td": -36,
@@ -284,14 +284,14 @@
    "gap": "ok"
   },
   {
-   "sym": "TENB",
-   "mom63": 49.7,
-   "close": 48.72,
-   "rv21_pctl": 53.0,
-   "earn_td": -44,
+   "sym": "QLYS",
+   "mom63": 57.7,
+   "close": 223.52,
+   "rv21_pctl": 42.0,
+   "earn_td": -40,
    "earn_label": null,
    "chg1d": null,
-   "iv": "全",
+   "iv": "半",
    "earn": "ok",
    "gap": "ok"
   }
@@ -308,38 +308,7 @@
  "sat_skips": [],
  "csv_asof": "2026-10-28",
  "csv_ed_drift": 44,
- "c96_screen": [
-  {
-   "sym": "PG",
-   "mom63": 17.9,
-   "close": 175.77,
-   "rv21_pctl": 0.0,
-   "chg1d": null,
-   "iv": "死亡區",
-   "gap": "ok",
-   "earn": "?"
-  },
-  {
-   "sym": "WELL",
-   "mom63": 14.0,
-   "close": 265.62,
-   "rv21_pctl": 19.0,
-   "chg1d": null,
-   "iv": "死亡區",
-   "gap": "ok",
-   "earn": "?"
-  },
-  {
-   "sym": "SRE",
-   "mom63": 2.8,
-   "close": 79.06,
-   "rv21_pctl": 70.0,
-   "chg1d": null,
-   "iv": "全",
-   "gap": "ok",
-   "earn": "?"
-  }
- ],
+ "c96_screen": [],
  "c96_candidates": [],
  "ownable6": [
   {
@@ -358,7 +327,7 @@
   },
   {
    "sym": "QLYS",
-   "mom63": 39.1,
+   "mom63": 57.7,
    "close": 223.52,
    "earn_td": -40,
    "earn_window": "清窗"
@@ -378,10 +347,10 @@
    "earn_window": "清窗"
   },
   {
-   "sym": "TTD",
-   "mom63": 23.1,
-   "close": 12.76,
-   "earn_td": -38,
+   "sym": "DELL",
+   "mom63": 22.1,
+   "close": 493.79,
+   "earn_td": -22,
    "earn_window": "清窗"
   }
  ],
@@ -400,11 +369,11 @@
   "unrealized_hkd": 0,
   "base_hkd": 336496.68,
   "portfolio_return_pct": -48.79,
-  "as_of": "2026-12-29T04:05:14.901630+08:00"
+  "as_of": "2026-12-29T04:15:28.947755+08:00"
  },
  "risk": {
   "obligation_usd": 0,
-  "equity_usd_live": 43157.5,
+  "equity_usd_live": 43157.1,
   "oblig_cash_ratio": 0.0,
   "margin_used_pct": 5.0,
   "cash_usd": 40793
@@ -572,11 +541,11 @@
   "fx": 7.78,
   "nav_usd": 49145.0,
   "single_cap_usd": 2457.0,
-  "total_hkd": 336629,
-  "equity_usd": 43157.5,
+  "total_hkd": 336626,
+  "equity_usd": 43157.1,
   "us_cash_power_usd": 40793,
   "long_mv_hkd": 42,
-  "fund_assets_hkd": 336587,
+  "fund_assets_hkd": 336584,
   "init_margin_hkd": 16829,
   "maint_margin_hkd": 0,
   "real_cash_hkd": 0,
@@ -635,7 +604,7 @@
    "WDC",
    "WMT"
   ],
-  "ts": "2026-12-29T03:59:06"
+  "ts": "2026-12-29T04:16:14"
  },
  "config": {
   "live": "基座 δ0.30/PT50/spr10/35td（拍板④）",
@@ -645,7 +614,8 @@
   "yf download names<100，用本地 2026-10-28 數據兜底",
   "⚠️ 引擎 CSV 錨日 2026-10-28 已 44td 舊——earnings_days 已 rebase、rv21_pctl 已轉新鮮 yf 現算（11-10 根修）",
   "無新鮮鏈價——候選倉只出 screen 唔出定價",
-  "user paper mark 失敗 V：ValueError",
-  "user paper mark 失敗 ZS：ValueError"
+  "局部殺戮——AI 池封、C96 冇過閘候選，真倉建議面空",
+  "user paper mark 失敗 V：DNSError",
+  "user paper mark 失敗 ZS：DNSError"
  ]
 }
