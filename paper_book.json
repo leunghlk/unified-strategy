@@ -39,7 +39,7 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 65.44999694824219,
+   "spot_last": 65.67960357666016,
    "mark_ks": 70.0,
    "mark_kl": 60.0,
    "mark": 3.6,
@@ -493,13 +493,16 @@
    "contracts": 1,
    "margin": 2300.0,
    "iv": 0.622,
-   "status": "open",
+   "status": "closed",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 296.3349914550781,
-   "mark": 2.855,
+   "spot_last": 296.3500061035156,
+   "mark": 2.755,
    "mark_src": "Futu",
-   "unrealized": 413.3
+   "unrealized": 423.3,
+   "exit_date": "2026-12-30",
+   "exit_reason": "PT60（mark 2.755 ≤ 40%×credit 7.00）",
+   "realized": 423.3
   },
   {
    "date": "2026-12-07",
@@ -539,7 +542,7 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 78.2699966430664,
+   "spot_last": 78.2883529663086,
    "mark": 0.895,
    "mark_src": "Futu",
    "unrealized": 315.9
@@ -559,10 +562,10 @@
    "status": "open",
    "shadow": true,
    "config": "winner PT60+δ0.28",
-   "spot_last": 493.1199951171875,
-   "mark": 14.978,
+   "spot_last": 493.3599853515625,
+   "mark": 14.947,
    "mark_src": "BS",
-   "unrealized": -164.01
+   "unrealized": -160.94
   }
  ],
  "closed": [
@@ -1047,15 +1050,32 @@
    "exit_date": "2026-12-22",
    "exit_reason": "L5 梯式 de-gross（rung 2 · trim max-width）",
    "realized": 596.3
+  },
+  {
+   "date": "2026-12-05",
+   "sym": "ZS",
+   "spot": 299.18,
+   "short_k": 270.0,
+   "long_k": 240.0,
+   "expiry": "2027-01-15",
+   "credit": 7.0,
+   "credit_worst": 4.0,
+   "contracts": 1,
+   "margin": 2300.0,
+   "iv": 0.622,
+   "status": "closed",
+   "shadow": true,
+   "config": "winner PT60+δ0.28",
+   "spot_last": 296.3500061035156,
+   "mark": 2.755,
+   "mark_src": "Futu",
+   "unrealized": 423.3,
+   "exit_date": "2026-12-30",
+   "exit_reason": "PT60（mark 2.755 ≤ 40%×credit 7.00）",
+   "realized": 423.3
   }
  ],
  "log": [
-  {
-   "date": "2026-12-04",
-   "acts": [
-    "skip RPD（executable-worst $-0.35 ＜ 最低線 1.50——真倉同一把尺，唔追價）"
-   ]
-  },
   {
    "date": "2026-12-05",
    "acts": [
@@ -1311,18 +1331,24 @@
     "skip TENB（executable-worst $0.00 ＜ 最低線 1.50——真倉同一把尺，唔追價）",
     "skip GEN（executable-worst $-1.55 ＜ 最低線 1.50——真倉同一把尺，唔追價）"
    ]
+  },
+  {
+   "date": "2026-12-30",
+   "acts": [
+    "PT60 平 ZS 7.00→2.75（Futu mark）realized +423"
+   ]
   }
  ],
  "summary": {
-  "as_of": "2026-12-30 00:23",
+  "as_of": "2026-12-30 00:28",
   "week": 2,
-  "open_n": 4,
-  "realized": 4623.14,
-  "unrealized": 109.19,
-  "total": 4732.33,
-  "nav_paper": 53877.33,
-  "shadow_n": 4,
-  "margin_used": 10529.09
+  "open_n": 3,
+  "realized": 5046.44,
+  "unrealized": -301.04,
+  "total": 4745.4,
+  "nav_paper": 53890.4,
+  "shadow_n": 3,
+  "margin_used": 8229.09
  },
- "fp": "[2.055, 3.6, 0.46, 2.03, 14.019, 3.995, 1.641, 4.802, 1.1, 0.025, 0.075, 0.875, 0.075, 0.55, 0.0, 0.244, 0.15, 0.325, 2.575, 1.828, 2.855, 4.955, 0.895, 14.978, 109.19, 4623.14, 4, 20]"
+ "fp": "[2.055, 3.6, 0.46, 2.03, 14.019, 3.995, 1.641, 4.802, 1.1, 0.025, 0.075, 0.875, 0.075, 0.55, 0.0, 0.244, 0.15, 0.325, 2.575, 1.828, 2.755, 4.955, 0.895, 14.947, -301.04, 5046.44, 3, 21]"
 }
