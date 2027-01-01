@@ -390,6 +390,10 @@ input[type=number]{width:110px;padding:6px 8px;border:1px solid var(--line);bord
     </table></div>
     <div class="desc">⚠️ 再爆一次 −29.1%：62→98 個月。誠實聲明：任何「缺口÷目標＝0 個月」係會計恒等式，不是策略產能。<b>主引擎是注資，不是加風險。</b></div>
   </div>
+  <div class="card" style="margin-top:12px">
+    <h3>📺 莊主策略（Logic投資山莊——清倉雷達 overlay）</h3>
+    <div id="zzBox" class="desc">載入中…</div>
+  </div>
   <div class="grid g2" style="margin-top:12px">
     <div class="card">
       <h3>📅 季節性日曆（1990–2025）</h3>
@@ -1679,6 +1683,46 @@ function loadDeposits(){
       '<tfoot><tr style="border-top:2px solid #e2e8f0;font-weight:700;background:#f8fafc"><td>本金基數（'+((d.baseline&&d.baseline.as_of)||'—')+'）</td><td class="num">HK$'+base.toLocaleString()+'</td><td colspan="2" class="small">累計入金 HK$'+sum.toLocaleString()+' → <b>本金底數 HK$'+cum.toLocaleString()+'</b>（回本線＝本金＋400K）</td></tr></tfoot></table></div>';
   }).catch(function(){el.innerHTML='<div class="note">deposits.json 讀唔到。</div>';});
 }
+/* ═══ 📺 莊主策略 — zhuangzhu.json：清倉雷達 overlay，只加謹慎唔解封 desk 閘 ═══ */
+function loadZhuangzhu(){
+  var el=document.getElementById('zzBox');if(!el)return;
+  fetch('zhuangzhu.json?v='+Date.now()).then(function(r){return r.json();}).then(function(d){
+    var h='',L=d.latest||{},F=d.framework||{};
+    h+='<div class="note" style="color:#b45309">'+((d.meta&&d.meta.protocol)||'')+'｜判決：'+((d.meta&&d.meta.verdict)||'')+'</div>';
+    h+='<div style="margin:10px 0 4px;font-weight:700;font-size:14.5px">📡 最新集數 '+(L.date||'—')+'『'+(L.title||'')+'』——'+(L.stance||'')+'</div>';
+    if(L.regime)h+='<div class="small">'+L.regime+'</div>';
+    if(L.jan_triggers&&L.jan_triggers.length){
+      h+='<div class="table-scroll" style="margin-top:6px"><table><thead><tr><th>一月觸發位</th><th>位數</th><th>核對</th></tr></thead><tbody>';
+      L.jan_triggers.forEach(function(t){h+='<tr><td style="font-weight:700">'+t[0]+'</td><td>'+t[1]+'</td><td class="small">'+(t[2]||'—')+'</td></tr>';});
+      h+='</tbody></table></div>';
+    }
+    if(L.stock_calls&&L.stock_calls.length){
+      h+='<div class="table-scroll" style="margin-top:8px"><table><thead><tr><th>個股 call</th><th>佢講乜</th><th>desk 跟法</th></tr></thead><tbody>';
+      L.stock_calls.forEach(function(t){h+='<tr><td style="font-weight:700">'+t[0]+'</td><td>'+t[1]+'</td><td class="small">'+(t[2]||'—')+'</td></tr>';});
+      h+='</tbody></table></div>';
+    }
+    if(L.advice)h+='<div class="small" style="margin-top:6px">仲有：'+L.advice+'</div>';
+    h+='<div style="margin-top:10px;font-weight:700">🧭 跟法協議（desk 安全閘永遠行先——莊主 call 只可以加謹慎／加候選，永遠唔解封）</div><div class="small" style="line-height:2">';
+    (d.follow_protocol||[]).forEach(function(p){h+='· <b>'+p[0]+'</b>：'+p[1]+'<br>';});
+    h+='</div>';
+    h+='<div style="margin-top:8px;font-weight:700">📐 框架四件套</div><div class="small" style="line-height:2">';
+    if(F.vix_ladder)h+='· <b>VIX 階梯</b>：'+F.vix_ladder+'<br>';
+    if(F.grade)h+='· <b>股災分級</b>：'+F.grade+'<br>';
+    if(F.reentry)h+='· <b>翻入規則</b>：'+F.reentry+'<br>';
+    if(F.discipline)h+='· <b>紀律語言</b>：'+F.discipline+'<br>';
+    h+='</div>';
+    var ar=d.archive||[];
+    if(ar.length){
+      h+='<div class="table-scroll" style="margin-top:10px"><table><thead><tr><th>日期</th><th>集數</th><th>一句消化</th></tr></thead><tbody>';
+      ar.forEach(function(a){h+='<tr><td style="white-space:nowrap">'+a[0]+'</td><td>'+a[1]+'</td><td class="small">'+a[2]+'</td></tr>';});
+      h+='</tbody></table></div>';
+    }
+    var cv=d.caveats||[];
+    if(cv.length)h+='<div class="small" style="margin-top:6px;color:#92400e">⚠️ '+cv.join('<br>⚠️ ')+'</div>';
+    el.innerHTML=h;
+  }).catch(function(){el.innerHTML='<div class="note">zhuangzhu.json 讀唔到。</div>';});
+}
+loadZhuangzhu();
 loadDeposits();
 loadMarket();loadToday();countdown();drawProg();setInterval(loadMarket,120000);setInterval(loadToday,300000);
 </script>
